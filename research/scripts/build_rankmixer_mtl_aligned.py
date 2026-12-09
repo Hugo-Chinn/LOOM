@@ -9,6 +9,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+CONFIG_ROOT = ROOT.parent / "configs" / "research"
 OUT = ROOT / "config_rankmixer_mtl_aligned"
 SEEDS = (20262027, 20262028, 20262029, 20262030)
 REFERENCES = {
@@ -75,7 +76,7 @@ BACKBONE_KEYS = (
 
 
 def load(family):
-    return yaml.safe_load((ROOT / family / "model_config.yaml").read_text())
+    return yaml.safe_load((CONFIG_ROOT / family / "model_config.yaml").read_text())
 
 
 def fingerprint():
@@ -99,7 +100,7 @@ def build(out):
     for ds, (family, parallel_id, linear_id, finalist_id) in REFERENCES.items():
         source = load(family)
         parallel = deepcopy(source[parallel_id])
-        source_data = yaml.safe_load((ROOT / family / "dataset_config.yaml").read_text())
+        source_data = yaml.safe_load((CONFIG_ROOT / family / "dataset_config.yaml").read_text())
         datasets[ds] = source_data[ds]
         if ds == "Taobao_Action":
             linear = taobao["RankMixer_LinearDeep_Seed20262028"]

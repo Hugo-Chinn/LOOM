@@ -1,14 +1,18 @@
 #!/usr/bin/env bash
 # Run one multi-task baseline arm on a single GPU.
 # Usage: run_one_mtl_baseline.sh <expid> <local_gpu_index>
-set -uo pipefail
+set -euo pipefail
+if [[ $# -lt 1 ]]; then
+    echo "Usage: $0 <expid> [local_gpu_index]" >&2
+    exit 2
+fi
 cd "$(dirname "$0")/.."
 
 EXPID="$1"
 GPU="${2:-0}"
-PY="${PY:-./.venv-unirank/bin/python}"
-CONFIG="./config_mtl_baselines_four_seed/"
-STAMP_DIR="./logs/mtl_baselines_four_seed"
+PY="${PY:-python}"
+CONFIG="${CONFIG:-../configs/research/config_mtl_baselines_four_seed}"
+STAMP_DIR="${STAMP_DIR:-./logs/mtl_baselines_four_seed}"
 
 mkdir -p "${STAMP_DIR}" ./runs_local
 LOG="${STAMP_DIR}/${EXPID}.log"

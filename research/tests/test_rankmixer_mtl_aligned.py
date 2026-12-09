@@ -6,6 +6,7 @@ import tempfile
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+CONFIG_ROOT = ROOT.parent / "configs" / "research"
 
 
 def builder():
@@ -24,7 +25,7 @@ def test_historical_settings_and_seed_alignment():
     for ds, (family, control_id, _, _) in module.REFERENCES.items():
         source = module.load(family)
         original = source[control_id]
-        original_data = yaml.safe_load((ROOT / family / "dataset_config.yaml").read_text())
+        original_data = yaml.safe_load((CONFIG_ROOT / family / "dataset_config.yaml").read_text())
         assert data[ds] == original_data[ds]
         for seed in module.SEEDS:
             historical = config[f"History_Parallel_{ds}_S{seed}"]

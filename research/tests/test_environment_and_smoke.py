@@ -1,3 +1,5 @@
+import os
+import pytest
 import json
 import subprocess
 import sys
@@ -5,6 +7,11 @@ from pathlib import Path
 
 import torch
 
+
+pytestmark = pytest.mark.skipif(
+    os.environ.get("LOOM_RUN_LEGACY_ACCEPTANCE") != "1",
+    reason="Archived acceptance requires its pinned environment and external data; set LOOM_RUN_LEGACY_ACCEPTANCE=1 to opt in",
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 

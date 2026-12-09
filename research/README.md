@@ -38,3 +38,26 @@ schedulers, old shell commands and upstream documentation may refer to the
 original layout or excluded local artifacts. These are retained for traceability,
 not advertised as turnkey commands. Update those paths before using an archived
 tool. The root README describes the supported fresh-dataset workflow.
+
+## Environment and local launch
+
+Install CUDA-enabled PyTorch separately, then install `research/requirements.txt`
+and `pip install -e ".[dev]"` from the repository root. AdamW/Adagrad do not
+require HeavyBall. For HeavyBall optimizers use Python 3.11+ and install
+`research/requirements-heavyball.txt`; verify with `python -m pip check`.
+Do not bypass dependency resolution with `--no-deps`.
+
+`run_one_mtl_baseline.sh` uses the active `python` (override `PY` with an absolute
+interpreter path), and accepts `CONFIG` and `STAMP_DIR` overrides. Historical
+dataset paths still require explicit relocation before training.
+
+If an existing Conda environment's PyArrow reports missing GLIBCXX symbols,
+activate that environment and prefix only the affected process with
+`LD_LIBRARY_PATH="$CONDA_PREFIX/lib:${LD_LIBRARY_PATH:-}"`. Do not replace system
+libraries; confirm the environment contains the required C++ runtime first.
+
+Run historical unit tests with `PYTHONPATH=research:research/tests python -m
+pytest research/tests -q`. The six archived acceptance checks require the old
+pinned commit/runtime and external data artifacts; they skip by default. Set
+`LOOM_RUN_LEGACY_ACCEPTANCE=1` only in that archived environment to run them
+strictly (missing inputs and mismatches then fail).

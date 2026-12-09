@@ -124,16 +124,16 @@ def get_optimizer(optimizer, params, lr, weight_decay=0):
             use_heavyball = heavyball_name is not None
 
         if use_heavyball:
-            if sys.version_info < (3, 10):
+            if sys.version_info < (3, 11):
                 raise RuntimeError(
-                    "HeavyBall 3.2.0 requires Python 3.10 or newer."
+                    "HeavyBall 3.2.0 dependencies require Python 3.11 or newer."
                 )
             try:
                 import heavyball
             except ImportError as error:
                 raise ImportError(
                     "HeavyBall optimizer '{}' requires the 'heavyball' package. "
-                    "Install dependencies with `pip install -r requirements.txt`."
+                    "Install dependencies with `pip install -r research/requirements-heavyball.txt`."
                     .format(optimizer_name)
                 ) from error
 

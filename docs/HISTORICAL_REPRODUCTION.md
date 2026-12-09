@@ -103,6 +103,9 @@ may rewrite feature metadata even with `rebuild_dataset=false`; concurrent
 initialization against one dataset directory can race. GPU selection is set
 before Python imports CUDA. No multi-GPU scheduler is promised by this guide.
 
+For presets using HeavyBall optimizers, use Python 3.11+ and additionally install
+`research/requirements-heavyball.txt`. Check `python -m pip check` before training.
+
 Native historical training uses its original optimizers and BF16/compile flags;
 it is not the portable CLI's AdamW/linear-encoder training protocol.
 

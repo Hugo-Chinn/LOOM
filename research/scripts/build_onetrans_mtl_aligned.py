@@ -11,13 +11,14 @@ import yaml
 from build_rankmixer_mtl_aligned import HEADS, BLOCKED, LOOP, SEEDS, fingerprint
 
 ROOT = Path(__file__).resolve().parents[1]
+CONFIG_ROOT = ROOT.parent / "configs" / "research"
 OUT = ROOT / "config_onetrans_mtl_aligned"
 
 
 def build(out):
     family = "config_onetrans_all_datasets_multiseed"
-    source = yaml.safe_load((ROOT / family / "model_config.yaml").read_text())
-    data = yaml.safe_load((ROOT / family / "dataset_config.yaml").read_text())
+    source = yaml.safe_load((CONFIG_ROOT / family / "model_config.yaml").read_text())
+    data = yaml.safe_load((CONFIG_ROOT / family / "dataset_config.yaml").read_text())
     base = deepcopy(source["Base"])
     base["model_root"] = "./runs_local/checkpoints_onetrans_mtl_aligned/"
     config, arms = {"Base": base}, {}

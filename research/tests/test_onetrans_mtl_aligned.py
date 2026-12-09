@@ -6,6 +6,7 @@ import tempfile
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+CONFIG_ROOT = ROOT.parent / "configs" / "research"
 
 
 def test_onetrans_config_alignment():
@@ -17,7 +18,7 @@ def test_onetrans_config_alignment():
     with tempfile.TemporaryDirectory() as directory:
         config, data, manifest = module.build(Path(directory))
     source = yaml.safe_load(
-        (ROOT / "config_onetrans_all_datasets_multiseed/model_config.yaml").read_text())
+        (CONFIG_ROOT / "config_onetrans_all_datasets_multiseed/model_config.yaml").read_text())
     assert manifest["seeds"] == [20262027, 20262028, 20262029, 20262030]
     assert len(manifest["arms"]) == 340
     assert sum(a["status"] == "ready" for a in manifest["arms"].values()) == 260
