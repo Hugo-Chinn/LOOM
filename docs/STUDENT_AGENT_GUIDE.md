@@ -57,7 +57,7 @@
 - 同一数据划分和评估协议是否成立；不能将 synthetic smoke 解释成真实 benchmark 收益。
 - 性能测量的设备、负载、dtype、batch、预热和计时条件；未测写未测。
 
-在 submissions/ 内整理报告、实际配置和小型结果表；大型日志/权重放在约定存储，记录导师可访问的位置与校验值。不要将本机绝对路径当成其他人自动可访问的证据。
+在 submissions/ 内整理报告、实际配置和小型结果表；大型日志/权重放在约定存储，记录导师可访问的位置与校验值。`evidence` 的普通路径相对 submission 目录，仓库根路径用 `repo:` 前缀，远端用完整 URL；不要在定位符内加入解释性文字。不要将本机绝对路径当成其他人自动可访问的证据。
 
 已经运行的实验使用 stage=experiment；基于实际结果的分析使用 stage=analysis，并填写 code_commit、command、config、evidence。纯 idea review/文献推演使用 plan 或保存在 idea/reviews/，不伪装成实验分析。无法取得原始证据时明确“学生自报，尚未核查”，不得生成虚构数值。
 
@@ -68,7 +68,7 @@
 每轮工作结束前，检查是否产生应入库的研究产物，直接整理到对应目录；不要只留在聊天或自动声称已经上传。
 
 1. 遵循 CONTRIBUTING.md，使用 student/<用户名>/<任务ID> 分支；已有合适分支继续使用。不得直接向 main 推送学生工作。
-2. 运行 `python tools/check_research_progress.py --strict`；修改扫描器时运行其 unittest；修改模型时运行对应测试。格式通过不等于科研结论通过。
+2. 运行 `python tools/check_research_progress.py --strict`；修改扫描器时运行其 unittest；修改模型时运行对应测试。缺少实验依据或本地文件不存在会阻止 strict 检查通过；远端 URL 只提醒未验证，不自动联网。检查通过不等于科研结论通过。
 3. 检查 diff 和待提交文件，排除其他人的修改、凭据、私有数据及大文件；明确将发布哪些内容。
 4. 学生已要求提交/上传时，完成授权范围内的 commit、push 和 PR，不再重复确认。同任务已有 PR 时更新它，避免重复；未完工作默认 Draft PR。
 5. 未获发布授权时，先准备完整可审阅 diff 和 PR 文案，再询问是否发布；没有 GitHub 权限时说明具体阻塞并提供已准备好的命令，不冒充已上传。

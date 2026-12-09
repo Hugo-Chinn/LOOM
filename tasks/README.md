@@ -42,7 +42,7 @@ python tools/check_research_progress.py --json
 python tools/check_research_progress.py --strict
 ```
 
-扫描器验证记录格式并输出提醒；`--strict` 只因格式错误退出非零，不因结果为负或任务受阻退出非零。它不运行学生代码、不训练、不访问外部证据，也不自动验收。git 提交时间只证明有提交，submission 时间是作者自报；二者都不能证明实验确实执行。
+扫描器验证记录格式并输出提醒；`--strict` 因格式错误、实验/分析缺少必填依据或本地证据文件不存在退出非零；不因结果为负或任务受阻退出非零。它不运行学生代码、不训练、不访问外部证据，也不自动验收。git 提交时间只证明有提交，submission 时间是作者自报；二者都不能证明实验确实执行。
 
 定期扫描应额外读取 GitHub 的默认分支与开放 PR、PR 更新时间/检查状态，并比较上次扫描。断网或无权限应标记“未知”，不能报告“学生没有进展”。只因文档更新不能声称实验有进展；未更新也不能自动推断学生没工作。提醒指出缺失证据和下一步，不按 commit 数评价学生。
 
@@ -56,4 +56,15 @@ python tools/check_research_progress.py --strict
 
 仓库内的扫描器只检查当前 checkout；导师另行配置的每日扫描覆盖默认分支与开放 PR。这不是仓库自带的 GitHub Actions，学生无需配置个人定时任务。
 
-提交字段说明：`stage` 使用 `plan`、`experiment`、`analysis` 或 `blocked`；`submitted_at` 填真实的带时区 ISO 时间（模板日期必须替换）。`report` 是相对 submission 目录的文件路径；`config` 和 `evidence` 填可定位的路径或地址，实验/分析提交须填写代码 commit、命令、配置与依据。扫描器只检查引用存在于记录中，不保证外部文件可访问或内容真实。
+提交字段说明：`stage` 使用 `plan`、`experiment`、`analysis` 或 `blocked`；`submitted_at` 填真实的带时区 ISO 时间（模板日期必须替换）。`report` 是相对 submission 目录的文件路径；`config` 填实际配置位置。实验/分析提交必须填写非空 code_commit、command、config 和 evidence；plan/blocked 可以没有实验依据。
+
+`evidence` 是定位符字符串列表（不要在字符串内加入“相对本目录：”等解释）：
+
+```json
+["metrics.json", "logs/output.txt", "repo:configs/portable/default.yaml", "https://example.org/run-artifacts"]
+```
+
+- 普通路径相对 submission 目录；`repo:` 前缀相对仓库根目录。本地文件必须存在，不能使用绝对路径、逃逸仓库的路径或指向仓库外的符号链接。
+- 远端引用支持带主机/桶名称的 http、https、ssh、s3、gs URL；仅核查格式，输出 `remote_unverified` 提醒，不联网也不认定远端可访问。
+- 本地文件存在只标记 `local_exists`，不代表指标真实、校验值匹配或实验已独立复现。URL、配置文字、commit 真实性和内容仍需人工复核。
+- 字段类型错误会输出可读错误并继续检查其余任务。

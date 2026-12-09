@@ -55,7 +55,8 @@ cp tasks/templates/report.md tasks/T001-short-name/submissions/20261209-01/
 - 完整日志/权重的可访问位置与校验值；大型文件不放入 Git。
 - 报告中的失败、负结果、缺失 runs、阻塞及下一步。未测项明确写“未测”。
 
-`report` 相对 submission 目录；`config` 和 `evidence` 使用清晰的仓库相对路径（注明基准目录）或导师可访问的链接。计划/阻塞记录可以没有实验指标，不得填造结果。
+`report` 相对 submission 目录；`config` 填实际配置位置。`evidence` 中普通路径相对 submission 目录，仓库根目录路径使用 `repo:` 前缀，也可填导师可访问的完整 URL。不要把路径说明文字混入定位符。
+本地证据必须存在于仓库内；绝对路径、仓库外符号链接会被拒绝。远端 URL 只检查格式，会明确提醒未验证访问或内容。计划/阻塞记录可以没有实验指标，不得填造结果。
 
 ## 4. 检查并提交 PR
 
