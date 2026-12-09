@@ -5,6 +5,13 @@ behavior-conditioned updates, progressive task readouts and optional auxiliary
 supervision. The portable PyTorch core accepts tokens from your own backbone.
 The historical UniRank research implementation is retained separately.
 
+## 学生从这里开始
+
+- [加入后的操作指南](CONTRIBUTING.md)：创建个人分支、记录结果、提交 PR。
+- [任务与验收说明](tasks/README.md)：定量任务、开放探索和复现任务。
+- [入门任务示例](tasks/T000-onboarding/brief.md)：先确认分配与预算，再运行小数据流程。
+- [研究方向与尝试](ideas/README.md)：导师提示、假设及正负结果。
+
 ## Validation Status
 
 The supported CPU training/inference workflow and same-seed repeatability have
@@ -73,6 +80,18 @@ GitHub Actions tests the API and end-to-end CPU workflow. Manual `Portable LOOM`
 dispatch with `explore=true` runs a bounded synthetic ablation study and uploads
 artifacts. This is not a research benchmark or autonomous AGI service.
 
+## Student Research Workflow
+
+Start with [tasks/](tasks/README.md): mentor-defined questions, quantitative or
+open-ended acceptance criteria, student submissions, and progress checks.
+Each task owns its experiment records; mentors review evidence before acceptance.
+
+## Research Ideas And Attempts
+
+Use [ideas/](ideas/README.md) to record hypotheses, bounded experiment plans,
+positive and negative results, and evidence links. Templates keep proposed
+ideas separate from measured conclusions.
+
 ## Repository Layout
 
 | Path | Purpose |
@@ -80,6 +99,9 @@ artifacts. This is not a research benchmark or autonomous AGI service.
 | `loom/` | Installable backbone-independent core and CLI |
 | `configs/portable/default.yaml` | Complete small reference configuration |
 | `configs/research/` | All historical experiment configurations |
+| `tasks/` | Student assignments, submissions and mentor reviews |
+| `ideas/` | Research directions, hypotheses and attempt records |
+| `tools/` | Local research-progress checks |
 | `tests/` | Core, ablation and end-to-end tests |
 | `docs/` | Method, configuration and dataset integration |
 | `research/` | Isolated historical models, framework and exploratory tools |

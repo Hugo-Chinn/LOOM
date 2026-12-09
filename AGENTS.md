@@ -36,3 +36,12 @@ GitHub `Portable LOOM` CI tests Python 3.10/3.12 on CPU. Manual dispatch with
 Permissions are read-only and no external agent credentials are supplied.
 External coding agents can follow this guide to propose PRs; CI is not an
 autonomous AGI training service.
+
+## Student research records
+
+Use `tasks/README.md` for student assignments and submissions. Link mentor hints
+from `ideas/`; preserve negative and failed attempts. Students submit through
+branches and PRs. Only mentor review can accept a task. Automated progress scans
+are read-only: do not run student code, train, merge, or infer experiment progress
+from commit counts. Validate records with `python tools/check_research_progress.py
+--strict` and test the checker with `python -m unittest discover -s tools`.
