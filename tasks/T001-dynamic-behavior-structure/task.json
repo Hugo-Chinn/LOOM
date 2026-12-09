@@ -1,0 +1,19 @@
+{
+  "id": "T001-dynamic-behavior-structure",
+  "title": "动态行为结构下的单模型 Loop",
+  "kind": "open",
+  "owner": "",
+  "reviewer": "",
+  "status": "draft",
+  "idea": "ideas/I001-dynamic-behavior-structure/idea.md",
+  "update_every_days": 7,
+  "acceptance": [
+    "补全固定结构与集成观察的原始证据；无法定位的结果标为未核实",
+    "提交合法结构定义、动态机制和训练/推理协议；保证任务、标签与读出可比较",
+    "比较各固定结构、固定结构集成和动态单模型，报告容量与训练/推理预算差异",
+    "按共同 seeds 汇报全部任务 AUC/logloss、配对差值及波动，保留回退和失败",
+    "用对照区分结构多样性与容量、初始化、额外计算的解释，并说明结论适用范围"
+  ],
+  "budget": "未确认：设备、最大 runs/epochs、seeds 和停止条件须在计划中约定；当前不授权训练",
+  "review": ""
+}

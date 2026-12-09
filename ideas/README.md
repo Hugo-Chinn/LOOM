@@ -20,8 +20,10 @@
 
 | ID | 想法 | 状态 | 最新尝试 | 当前结论 |
 |---|---|---|---|---|
+| I001 | [动态行为结构](I001-dynamic-behavior-structure/idea.md) | 待验证 | 尚无登记的新实验 | 固定结构差异与集成收益为负责人报告的观察；动态单模型待验证。[意见](I001-dynamic-behavior-structure/reviews/20261209-owner-notes.md) |
+| I002 | [单次推理自蒸馏](I002-one-step-distillation/idea.md) | 待验证 | 尚无登记的新实验 | 探索多轮训练、单次部署；质量与效率尚待验证。[意见](I002-one-step-distillation/reviews/20261209-owner-notes.md) |
 
-状态可使用：待讨论、待验证、进行中、已有初步证据、暂缓、否定。尚无正式登记的 idea。
+状态可使用：待讨论、待验证、进行中、已有初步证据、暂缓、否定。
 
 ## 基础验证
 

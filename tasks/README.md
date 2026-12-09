@@ -7,6 +7,8 @@
 | 任务 | 类型 | 状态 | 负责人 |
 |---|---|---|---|
 | [T000 入门示例](T000-onboarding/brief.md) | 复现 | 未分配草案 | 待导师指定 |
+| [T001 动态行为结构](T001-dynamic-behavior-structure/brief.md) | 开放研究 | 未分配草案 | 待导师指定 |
+| [T002 单次推理自蒸馏](T002-one-step-distillation/brief.md) | 开放研究 | 未分配草案 | 待导师指定 |
 
 学生具体操作见 [参与指南](../CONTRIBUTING.md)。任务状态以各 task.json 为准；新增任务时更新本表。
 
