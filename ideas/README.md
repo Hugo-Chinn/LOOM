@@ -7,7 +7,8 @@
 - 每个 idea 一个目录：`I001-short-name/`，其中 `idea.md` 保存假设和当前判断。
 - 每次尝试独立记录：`I001-short-name/attempts/YYYYMMDD-01.md`，保留失败、负结果和未完成的尝试。
 - 无特定 idea 的基础验证：放在本目录的 `attempts/`。
-- 模板：[idea](templates/idea.md)、[尝试记录](templates/attempt.md)。
+- 模板：[idea](templates/idea.md)、[idea review](templates/review.md)、[尝试记录](templates/attempt.md)。
+- Idea review 放在对应 idea 的 `reviews/YYYYMMDD-review.md`，是研究建议，不等于 task 内导师的验收。
 
 提出新 idea 时复制模板、分配递增 ID，并更新下方索引。实验开始前写预算和停止条件；结束后补充结果、证据位置和下一步。创建记录本身不意味着授权运行实验。
 

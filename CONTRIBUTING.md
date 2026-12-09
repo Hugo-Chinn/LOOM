@@ -2,6 +2,21 @@
 
 先接受仓库邀请，再从 [任务列表](tasks/README.md) 找到分配给自己的任务；研究方向见 [ideas](ideas/README.md)。不要直接推送 `main`，不要自行将任务标为导师已验收。
 
+## 使用 Coding Agent 开始工作
+
+仓库根目录的 [AGENTS.md](AGENTS.md) 要求 agent 主动执行
+[学生参与协议](docs/STUDENT_AGENT_GUIDE.md)。另提供 CLAUDE.md 入口指向同一份规则。
+工具是否自动加载这些文件取决于客户端及其设置；克隆仓库本身不会启动 agent 或运行实验。
+如果 agent 没有主动识别流程，把下面这段发给它（替换用户名和任务）：
+
+> 请先阅读并遵循 AGENTS.md、docs/STUDENT_AGENT_GUIDE.md 和 CONTRIBUTING.md。
+> 我是 GitHub 用户 xxx，任务是 Txxx。请检查当前分支、任务要求和已有提交，
+> 告诉我当前阶段与缺失信息，然后主动带我完成 idea review、实验计划、结果整理
+> 和 PR 提交准备。不要捏造结果，不要替导师验收。
+
+不知道任务 ID 时直接说明，agent 会帮助匹配或准备待讨论提案。首次使用时请让
+agent 简短说明它读到的参与流程，便于确认指南已生效。
+
 ## 1. 获取代码并创建分支
 
 ```bash

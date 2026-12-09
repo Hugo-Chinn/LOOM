@@ -7,6 +7,7 @@ The historical UniRank research implementation is retained separately.
 
 ## 学生从这里开始
 
+- [Coding agent 参与协议](docs/STUDENT_AGENT_GUIDE.md)：主动引导选题、review、实验与结果提交。
 - [加入后的操作指南](CONTRIBUTING.md)：创建个人分支、记录结果、提交 PR。
 - [任务与验收说明](tasks/README.md)：定量任务、开放探索和复现任务。
 - [入门任务示例](tasks/T000-onboarding/brief.md)：先确认分配与预算，再运行小数据流程。
