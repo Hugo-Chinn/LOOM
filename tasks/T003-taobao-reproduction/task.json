@@ -1,0 +1,18 @@
+{
+  "id": "T003-taobao-reproduction",
+  "title": "淘宝 Native LOOM 功能复现",
+  "kind": "reproduction",
+  "owner": "",
+  "reviewer": "",
+  "status": "draft",
+  "idea": "",
+  "update_every_days": 7,
+  "acceptance": [
+    "核对 Taobao_Action 来源、划分、标签顺序、词表与分块，记录指纹和偏差",
+    "核查预测时点可知性，提交未来事件干预和实际数据的时点证据。无法排除未来信息进入特征时标 blocked，不作可信效果比较",
+    "拟用历史 Native DAGTrue 做功能复现，核查通过并获批后串行完成训练、验证选模、权重重载和最终 Test，附日志与产物校验值，不预设完整效果基线已验证",
+    "提交可复跑配置、环境、命令、逐 seed 四任务结果及核对表，标明未测项和功能复现边界"
+  ],
+  "budget": "待导师确认设备、数据规模、seeds、最大 runs/epochs、时限与停止条件。草稿不授权运行。",
+  "review": ""
+}

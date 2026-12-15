@@ -9,6 +9,10 @@
 | [T000 入门示例](T000-onboarding/brief.md) | 复现 | 未分配草案 | 待导师指定 |
 | [T001 动态行为结构](T001-dynamic-behavior-structure/brief.md) | 开放研究 | 未分配草案 | 待导师指定 |
 | [T002 单次推理自蒸馏](T002-one-step-distillation/brief.md) | 开放研究 | 未分配草案 | 待导师指定 |
+| [T003 淘宝 Native LOOM 功能复现](T003-taobao-reproduction/brief.md) | 复现 | 未分配草案 | 待导师指定 |
+| [T004 淘宝不同反馈结构的效果比较](T004-taobao-feedback-graphs/brief.md) | 开放研究 | 未分配草案 | 待导师指定 |
+
+学生和 AI 先读[参与协议](../docs/STUDENT_AGENT_GUIDE.md)，再读对应目录的 `brief.md` 和 `task.json`。客户端未自动加载时，请显式指定这些文件和根目录 `AGENTS.md`。T003 拟从历史 Native 路径入手，T004 可从固定图起步。两项任务都要核查预测时点可知性。无法排除未来信息进入特征时标为 `blocked`，不得据此比较效果。
 
 学生具体操作见 [参与指南](../CONTRIBUTING.md)。任务状态以各 task.json 为准；新增任务时更新本表。
 

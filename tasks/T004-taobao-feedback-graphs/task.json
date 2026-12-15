@@ -1,0 +1,18 @@
+{
+  "id": "T004-taobao-feedback-graphs",
+  "title": "淘宝不同反馈结构的效果比较",
+  "kind": "open",
+  "owner": "",
+  "reviewer": "",
+  "status": "draft",
+  "idea": "ideas/I001-dynamic-behavior-structure/idea.md",
+  "update_every_days": 7,
+  "acceptance": [
+    "预先确认参考和至少一个不同的候选结构、实现状态、效果口径、共同 seeds 和预算，提交结构定义与配置差异",
+    "核查预测时点可知性，提交未来事件干预和实际数据的时点证据。无法排除未来信息进入特征时标 blocked，不作可信效果比较",
+    "核实同一数据和评估协议，报告各结构实际监督覆盖、参数量与计算成本差异",
+    "提交逐结构逐 seed 四任务原始指标、配对差值与波动、失败和缺失清单及可访问证据，限定结论范围"
+  ],
+  "budget": "待导师确认设备、数据规模、seeds、最大 runs/epochs、时限与停止条件。草稿不授权运行。",
+  "review": ""
+}
