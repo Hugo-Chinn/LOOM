@@ -1,0 +1,31 @@
+# Raw/processed data, environments, mounts: never commit
+data/
+.venv/
+remote_assets/
+remote_results/
+.cloud-private/
+__pycache__/
+*.pyc
+*.pt
+*.parquet
+*.log
+runs_local/
+work/
+
+# Read-only reference copies placed at the root (originals live under tasks/, research/, configs/, docs)
+/brief.md
+/task.json
+/submission.json
+/report.md
+/T000_brief.md
+/STUDENT_AGENT_GUIDE.md
+/HISTORICAL_REPRODUCTION.md
+/VALIDATION.md
+/Historical_Research_Archive_README.md
+/PULL_REQUEST_TEMPLATE.md
+/requirements.txt
+/dataset_config.yaml
+/prepare_native_config.py
+/preprocess_Taobao_seq_action.py
+/RankMixer.py
+/unirank_dataloader.py

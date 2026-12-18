@@ -1,0 +1,18 @@
+{
+  "id": "T000-onboarding",
+  "title": "LOOM 入门：复现小数据训练与推理",
+  "kind": "reproduction",
+  "owner": "",
+  "reviewer": "",
+  "status": "draft",
+  "idea": "",
+  "update_every_days": 7,
+  "acceptance": [
+    "明确代码版本和运行环境，pip check 无依赖冲突",
+    "运行 portable 测试并提交完整摘要",
+    "使用合成数据完成 1 epoch 训练、checkpoint 重载及推理",
+    "提交配置、命令、四任务指标和失败记录；明确不构成真实数据效果证据"
+  ],
+  "budget": "草案：CPU，单 seed，1 epoch，最多 2 次尝试；分配和确认后执行",
+  "review": ""
+}

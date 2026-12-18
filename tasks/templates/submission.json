@@ -1,0 +1,14 @@
+{
+  "id": "YYYYMMDD-01",
+  "author": "",
+  "submitted_at": "2026-12-08T00:00:00Z",
+  "stage": "plan",
+  "summary": "填写本次计划或实际观察",
+  "report": "report.md",
+  "code_commit": "",
+  "command": "",
+  "config": "",
+  "evidence": [],
+  "blockers": [],
+  "next_step": "填写下一步"
+}

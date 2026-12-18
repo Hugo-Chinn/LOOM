@@ -1,0 +1,19 @@
+{
+  "id": "T002-one-step-distillation",
+  "title": "多轮 Loop 到单次推理的自蒸馏",
+  "kind": "open",
+  "owner": "",
+  "reviewer": "",
+  "status": "draft",
+  "idea": "ideas/I002-one-step-distillation/idea.md",
+  "update_every_days": 7,
+  "acceptance": [
+    "明确教师与学生、目标行为、多轮深度及单次推理定义，审计已有蒸馏探索",
+    "对照多轮模型、同容量直接训练的单次模型与蒸馏单次模型，说明额外教师成本",
+    "按共同 seeds 汇报全部任务质量、相对教师及直接单次基线的差距，并保留负结果",
+    "验证部署路径不依赖教师或隐藏循环，实测相同条件下的端到端延迟与资源开销",
+    "明确自蒸馏机制及必要消融；效果容差与资源目标在实验前确定"
+  ],
+  "budget": "未确认：设备、最大 runs/epochs、seeds 和停止条件须在计划中约定；当前不授权训练",
+  "review": ""
+}

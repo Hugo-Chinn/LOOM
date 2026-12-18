@@ -1,0 +1,13 @@
+{
+  "id": "T001-short-name",
+  "title": "填写任务名称",
+  "kind": "open",
+  "owner": "",
+  "reviewer": "",
+  "status": "draft",
+  "idea": "",
+  "update_every_days": 7,
+  "acceptance": ["填写可检查的交付物或验收条件"],
+  "budget": "填写最大 runs、epochs、设备、停止条件；未确认前不运行",
+  "review": ""
+}
