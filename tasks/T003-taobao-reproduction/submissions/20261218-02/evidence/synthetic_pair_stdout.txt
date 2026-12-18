@@ -1,0 +1,14 @@
+  "intervention_effective": true,
+  "B_input_changed": true
+}
+DIFF  A_labels                             max|Δ|=None  A 标签 is_click/cart/fav/buy（干预有效性：buy 应改变）
+SAME  B_labels                             max|Δ|=None  B 自身标签
+DIFF  B_history_action_ids_preprocessed    max|Δ|=None  B 历史 action（预处理 full_action_seq[:seq_len]）
+SAME  loader_mask                          max|Δ|=None  加载器历史有效性掩码 mask
+DIFF  loader_task_masks                    max|Δ|=None  加载器任务掩码 multi_masks（is_click/cart/fav/buy）
+DIFF  model_input_action                   max|Δ|=None  模型实际输入 item_dict['action']
+SAME  model_input_item_id                  max|Δ|=None  模型实际输入 item_id（历史+目标）
+SAME  attention_mask                       max|Δ|=None  注意力实际使用的掩码
+DIFF  seq_emb                              max|Δ|=0.0003041757154278457  历史序列嵌入（target attention 输入）
+DIFF  pooled                               max|Δ|=1.302579948969651e-05  target attention 池化输出
+DIFF  pred                                 max|Δ|=4.51207160949707e-05  B 的各任务预测

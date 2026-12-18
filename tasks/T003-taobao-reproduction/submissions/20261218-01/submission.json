@@ -1,0 +1,14 @@
+{
+  "id": "20261218-01",
+  "author": "zehaoguo",
+  "submitted_at": "2026-12-18T15:01:19+00:00",
+  "stage": "plan",
+  "summary": "T003 功能复现计划：完整预处理与指纹核对 → 预测时点可知性核查（合成成对检查 + 真实数据时点检查）→ 核查通过才做小样本试跑与 4 seed 串行/并行 DAGTrue 功能复现；预算已由学生本人批准，导师验收待定。",
+  "report": "report.md",
+  "code_commit": "",
+  "command": "",
+  "config": "",
+  "evidence": [],
+  "blockers": [],
+  "next_step": "完成全量预处理并核对数据指纹；同时实现并运行合成 A/B 成对可知性检查。"
+}
