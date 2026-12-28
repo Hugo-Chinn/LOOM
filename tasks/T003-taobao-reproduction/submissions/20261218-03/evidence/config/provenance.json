@@ -1,0 +1,22 @@
+{
+  "dataset": "Taobao_Action",
+  "source": "configs/research/config_rankmixer_structure_ablation_dag",
+  "seeds": [
+    20262027,
+    20262028,
+    20262029,
+    20262030
+  ],
+  "labels": [
+    "is_click",
+    "cart",
+    "fav",
+    "buy"
+  ],
+  "changes": [
+    "absolute dataset paths",
+    "absolute checkpoint root",
+    "Base.keep_checkpoint=true (retain selected checkpoint after Test; T003 delivery)"
+  ],
+  "warning": "Vocabulary/schema checks are not proof of identical rows or splits."
+}

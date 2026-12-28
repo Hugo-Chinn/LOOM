@@ -1,0 +1,30 @@
+{
+  "id": "20261218-03",
+  "author": "zehaoguo",
+  "submitted_at": "2026-12-18T18:10:56+00:00",
+  "stage": "experiment",
+  "summary": "DAGTrue 4 seed（20262027–20262030）全量功能复现全部完成：每个 run exit 0，均有 Load best model 与最终 Test，无 NaN/Inf/OOM/超时。结果在已知输入泄漏下得到，仅证明流程可运行，不作为效果结论。",
+  "report": "report.md",
+  "code_commit": "f772ca42f2d7ffedcfe7f63283cbe32108abc18b",
+  "command": "bash tasks/T003-taobao-reproduction/scripts/run_one.sh <REPO> <DATA_ROOT> <CONFIG_DIR> <MODEL_ROOT> <SEED> <GPU> 6h",
+  "config": "evidence/config/model_config.yaml",
+  "evidence": [
+    "evidence/config/dataset_config.yaml",
+    "evidence/config/model_config.yaml",
+    "evidence/config/provenance.json",
+    "evidence/logs/DAGTrue_S20262027.log",
+    "evidence/logs/DAGTrue_S20262028.log",
+    "evidence/logs/DAGTrue_S20262029.log",
+    "evidence/logs/DAGTrue_S20262030.log",
+    "evidence/logs/run_meta_S20262027.txt",
+    "evidence/logs/run_meta_S20262028.txt",
+    "evidence/logs/run_meta_S20262029.txt",
+    "evidence/logs/run_meta_S20262030.txt",
+    "evidence/artifact_sha256_original.txt",
+    "evidence/evidence_sha256.txt"
+  ],
+  "blockers": [
+    "见 20261218-02：已知输入泄漏，效果不可信"
+  ],
+  "next_step": "等待导师确认泄漏处理方案；如需修复，按新口径重新预处理并重跑 4 seed。"
+}

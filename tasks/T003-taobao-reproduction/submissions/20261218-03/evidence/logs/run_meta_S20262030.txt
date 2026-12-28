@@ -1,0 +1,4 @@
+start=2026-12-18T17:48:34+00:00
+seed=20262030 gpu=6 limit=6h
+cmd=CUDA_VISIBLE_DEVICES=6 python research/run_expid.py --config <CONFIG_DIR> --expid DAGTrue_S20262030 --gpu 0
+exit=0 end=2026-12-18T18:07:55+00:00

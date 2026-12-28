@@ -1,0 +1,82 @@
+{
+  "data_dir": "$DATA_ROOT/Taobao_Action",
+  "max_len": 100,
+  "window_seconds": 86400,
+  "action_vocab": {
+    "buy": 1,
+    "cart": 2,
+    "cart|buy": 3,
+    "cart|fav": 4,
+    "cart|fav|buy": 5,
+    "exposure": 6,
+    "fav": 7,
+    "fav|buy": 8,
+    "is_click": 9,
+    "is_click|buy": 10,
+    "is_click|cart": 11,
+    "is_click|cart|buy": 12,
+    "is_click|cart|fav": 13,
+    "is_click|cart|fav|buy": 14,
+    "is_click|fav": 15,
+    "is_click|fav|buy": 16
+  },
+  "splits": {
+    "train": {
+      "samples": 17822296,
+      "history_positions": 782035482,
+      "same_timestamp_positions": 47027308,
+      "open_window_positions": 513630459,
+      "open_window_samples": 16872450,
+      "open_window_positive_cfb_bits": [
+        1933027,
+        1569246,
+        744287
+      ],
+      "open_window_any_positive_cfb": 3940578,
+      "closed_window_positions": 268405023,
+      "click_positive_history": 32814007,
+      "click_positive_same_timestamp": 1972264,
+      "cross_split_open_window_positions": 0,
+      "cross_split_open_window_positive_cfb": 0,
+      "blocks": 32
+    },
+    "valid": {
+      "samples": 2871767,
+      "history_positions": 175370218,
+      "same_timestamp_positions": 7520335,
+      "open_window_positions": 85062652,
+      "open_window_samples": 2739591,
+      "open_window_positive_cfb_bits": [
+        282527,
+        243962,
+        113775
+      ],
+      "open_window_any_positive_cfb": 598200,
+      "closed_window_positions": 90307566,
+      "click_positive_history": 7560542,
+      "click_positive_same_timestamp": 295336,
+      "cross_split_open_window_positions": 27777024,
+      "cross_split_open_window_positive_cfb": 197813,
+      "blocks": 8
+    },
+    "test": {
+      "samples": 2907238,
+      "history_positions": 186139312,
+      "same_timestamp_positions": 7672604,
+      "open_window_positions": 86644346,
+      "open_window_samples": 2772505,
+      "open_window_positive_cfb_bits": [
+        277011,
+        230154,
+        84654
+      ],
+      "open_window_any_positive_cfb": 562874,
+      "closed_window_positions": 99494966,
+      "click_positive_history": 8076782,
+      "click_positive_same_timestamp": 304659,
+      "cross_split_open_window_positions": 26798135,
+      "cross_split_open_window_positive_cfb": 194191,
+      "blocks": 8
+    }
+  }
+}

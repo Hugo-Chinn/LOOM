@@ -1,3 +1,544 @@
+  raw_sample column mapping: {'user': 'user_id', 'adgroup_id': 'adgroup_id', 'time_stamp': 'time_stamp', 'pid': 'pid', 'nonclk': 'noclk', 'clk': 'clk'}
+[Config] timestamp_unit=s, timezone=Asia/Shanghai, use_behavior_labels=True, behavior_label_window_seconds=86400
+
+[Step 0/9] Load ad_feature (for raw_sample and behavior_log alignment)
+  [Load] ad_feature.csv.tar.gz
+         4 ads
+
+[Step 1/9] Phase 1: raw_sample → user partition Parquet
+  raw_sample column mapping: {'user': 'user_id', 'adgroup_id': 'adgroup_id', 'time_stamp': 'time_stamp', 'pid': 'pid', 'nonclk': 'noclk', 'clk': 'clk'}
+  Done: 37 row, 2 user,4 ads, 9 dates
+
+[Step 2/9] behavior_log → User partition Parquet (generate cart/fav/buy tag)
+  behavior_log column mapping: {'user': 'user_id', 'time_stamp': 'time_stamp', 'btag': 'btag', 'cate': 'cate_id', 'brand': 'brand'}
+  behavior_log completed: raw=1, kept=0, labels={}
+
+[Step 3/9] Load user_profile and build OOV vocab
+  [Load] user_profile.csv.tar.gz
+         2 users
+  Valid users: 2 / 2
+  OOV filter threshold: 1
+  cms_segid: vocab_size=4
+  cms_group_id: vocab_size=4
+  final_gender_code: vocab_size=4
+  age_level: vocab_size=4
+  pvalue_level: vocab_size=4
+  shopping_level: vocab_size=4
+  occupation: vocab_size=4
+  new_user_class_level: vocab_size=4
+  cate_id: vocab_size=6
+  campaign_id: vocab_size=6
+  customer_id: vocab_size=6
+  brand: vocab_size=6
+  price_bucket: vocab_size=5
+  pid: vocab_size=3
+
+[Step 4/9] Determine train/valid/test based on date ratio
+  Total days: 9 (2017-05-11 ~ 2017-05-19)
+  train: 7 day 2017-05-11 ~ 2017-05-17
+  valid: 1 days 2017-05-18 ~ 2017-05-18
+  test: 1 days 2017-05-19 ~ 2017-05-19
+
+[Step 5/9] Construct global ID mapping and encoded static features
+  users=2, ads=4
+
+[Step 6/9] Encode partition by partition + split by date + write block data/user_info
+  partition   1/1: accumulated 37 rows
+  train=35 valid=1 test=1 total=37
+
+[Step 7/9] Build item_info for each block
+  [Build item_info] train
+  [Build item_info] valid
+  [Build item_info] test
+
+[Step 8/9] Save meta_data + block_manifest
+  [Saved] meta_data.json
+  [Saved] block_manifest.json
+
+[Step 9/9] Clean up temporary files
+
+======================================================================
+  Taobao Preprocess Done (multi-task label + split by date ratio + blocked output + OOV filtering)
+======================================================================
+Output directory: <REPO>/work/synthetic_pair/without_buy/data/Taobao_Action
+{
+    "dataset": "Ali_Display_Ad_Click / Taobao",
+    "sample_size": {
+        "total": 37,
+        "train": 35,
+        "valid": 1,
+        "test": 1,
+        "phase1_total_interactions": 37
+    },
+    "split_by_date": {
+        "timezone": "Asia/Shanghai",
+        "timestamp_unit": "s",
+        "train_days": 7,
+        "train_range": "2017-05-11 ~ 2017-05-17",
+        "valid_days": 1,
+        "valid_range": "2017-05-18 ~ 2017-05-18",
+        "test_days": 1,
+        "test_range": "2017-05-19 ~ 2017-05-19",
+        "rule": "Sort by raw_sample date and split according to train/valid/test ratio; the official 8-day data defaults to about 6/1/1."
+    },
+    "behavior_log_usage": {
+        "used": true,
+        "label_columns": [
+            "cart",
+            "fav",
+            "buy"
+        ],
+        "stats": {
+            "raw_rows": 1,
+            "kept_rows": 0,
+            "label_counts": {}
+        },
+        "match_key": [
+            "user_id",
+            "cate_id",
+            "brand"
+        ],
+        "behavior_label_window_seconds": 86400,
+        "rule": "raw_sample is first mapped to ad_feature.cate_id/brand through adgroup_id; for each exposure sample, if the same user_id + cate_id + brand appears within behavior_label_window_seconds seconds after exposure time_stamp, the corresponding btag will be set to 1, otherwise it will be 0.",
+        "note": "behavior_log does not contain adgroup_id, so this is category/brand granularity, behavioral supervision within the post-exposure time window, not a direct label at the advertising ID granularity.",
+        "retain_transition_timestamps": false,
+        "transition_time_columns": [],
+        "transition_edge_columns": []
+    },
+    "user_filtering": {
+        "min_user_interactions": 10,
+        "valid_users": 2,
+        "dropped_users": 0
+    },
+    "oov_filter": {
+        "min_feat_count": 1,
+        "applied_to": [
+            "cms_segid",
+            "cms_group_id",
+            "final_gender_code",
+            "age_level",
+            "pvalue_level",
+            "shopping_level",
+            "occupation",
+            "new_user_class_level",
+            "cate_id",
+            "campaign_id",
+            "customer_id",
+            "brand",
+            "price_bucket"
+        ],
+        "rule": "The uniform mapping of feature value occurrences < min_feat_count is 0 (unknown/padding)",
+        "freq_source": "Based on the number of occurrences of user/item in raw_sample * static feature value statistics"
+    },
+    "blocked_layout": {
+        "n_user_parts": 1,
+        "train_blocks": 1,
+        "valid_blocks": 1,
+        "test_blocks": 1,
+        "train": {
+            "data_dir": "train/data",
+            "user_info_dir": "train/user_info",
+            "item_info_dir": "train/item_info"
+        },
+        "valid": {
+            "data_dir": "valid/data",
+            "user_info_dir": "valid/user_info",
+            "item_info_dir": "valid/item_info"
+        },
+        "test": {
+            "data_dir": "test/data",
+            "user_info_dir": "test/user_info",
+            "item_info_dir": "test/item_info"
+        },
+        "transition_info_dir": null,
+        "block_pair_rule": "Under the same split, data/user_info/item_info uses the same part-xxxxx number for paired reading.",
+        "local_index_rule": {
+            "user_index": "block-local dense index, starts from 0",
+            "item_index": "block-local dense index, 0 reserved for padding",
+            "user_id": "global feature id, consistent across blocks",
+            "item_id": "global feature id, consistent across blocks"
+        }
+    },
+    "vocab_size": {
+        "user_index": 2,
+        "item_index": 5,
+        "user_id": 3,
+        "item_id": 5,
+        "action": 17,
+        "timestamp": 0,
+        "is_weekend": 3,
+        "hour": 25,
+        "cms_segid": 4,
+        "cms_group_id": 4,
+        "final_gender_code": 4,
+        "age_level": 4,
+        "pvalue_level": 4,
+        "shopping_level": 4,
+        "occupation": 4,
+        "new_user_class_level": 4,
+        "cate_id": 6,
+        "campaign_id": 6,
+        "customer_id": 6,
+        "brand": 6,
+        "price_bucket": 5,
+        "pid": 3
+    },
+    "label": [
+        "is_click",
+        "cart",
+        "fav",
+        "buy"
+    ],
+    "action_vocab": {
+        "buy": 1,
+        "cart": 2,
+        "cart|buy": 3,
+        "cart|fav": 4,
+        "cart|fav|buy": 5,
+        "exposure": 6,
+        "fav": 7,
+        "fav|buy": 8,
+        "is_click": 9,
+        "is_click|buy": 10,
+        "is_click|cart": 11,
+        "is_click|cart|buy": 12,
+        "is_click|cart|fav": 13,
+        "is_click|cart|fav|buy": 14,
+        "is_click|fav": 15,
+        "is_click|fav|buy": 16
+    },
+    "action_vocab_desc": "The encoded multi-task action vocabulary is used by the dataloader to construct task-specific token masks based on full_action_seq.",
+    "user_info_schema": {
+        "fields": [
+            "user_index",
+            "full_item_seq",
+            "full_action_seq",
+            "full_timestamp_seq"
+        ],
+        "full_timestamp_seq_desc": "chronological sequence of raw_sample time_stamp",
+        "desc": "The item index in user_index / full_item_seq is a block-local index; full_action_seq / full_timestamp_seq is a global time order sequence."
+    },
+    "item_info_schema": {
+        "fields": [
+            "item_index",
+            "item_id",
+            "cate_id",
+            "campaign_id",
+            "customer_id",
+            "brand",
+            "price_bucket"
+        ],
+        "desc": "item_index is block-local index; item_id is global item feature id."
+    },
+    "feature_schema": {
+        "user_static_features": [
+            "cms_segid",
+            "cms_group_id",
+            "final_gender_code",
+            "age_level",
+            "pvalue_level",
+            "shopping_level",
+            "occupation",
+            "new_user_class_level"
+        ],
+        "context_features": [
+            "pid",
+            "is_weekend",
+            "hour"
+        ],
+        "item_static_features": [
+            "cate_id",
+            "campaign_id",
+            "customer_id",
+            "brand",
+            "price_bucket"
+        ],
+        "label_columns": [
+            "is_click",
+            "cart",
+            "fav",
+            "buy"
+        ]
+    },
+    "max_len": {
+        "full_item_seq": 23,
+        "full_action_seq": 23,
+        "full_timestamp_seq": 23
+    }
+}
+  raw_sample column mapping: {'user': 'user_id', 'adgroup_id': 'adgroup_id', 'time_stamp': 'time_stamp', 'pid': 'pid', 'nonclk': 'noclk', 'clk': 'clk'}
+[Config] timestamp_unit=s, timezone=Asia/Shanghai, use_behavior_labels=True, behavior_label_window_seconds=86400
+
+[Step 0/9] Load ad_feature (for raw_sample and behavior_log alignment)
+  [Load] ad_feature.csv.tar.gz
+         4 ads
+
+[Step 1/9] Phase 1: raw_sample → user partition Parquet
+  raw_sample column mapping: {'user': 'user_id', 'adgroup_id': 'adgroup_id', 'time_stamp': 'time_stamp', 'pid': 'pid', 'nonclk': 'noclk', 'clk': 'clk'}
+  Done: 37 row, 2 user,4 ads, 9 dates
+
+[Step 2/9] behavior_log → User partition Parquet (generate cart/fav/buy tag)
+  behavior_log column mapping: {'user': 'user_id', 'time_stamp': 'time_stamp', 'btag': 'btag', 'cate': 'cate_id', 'brand': 'brand'}
+  behavior_log completed: raw=2, kept=1, labels={'cart': 0, 'fav': 0, 'buy': 1}
+
+[Step 3/9] Load user_profile and build OOV vocab
+  [Load] user_profile.csv.tar.gz
+         2 users
+  Valid users: 2 / 2
+  OOV filter threshold: 1
+  cms_segid: vocab_size=4
+  cms_group_id: vocab_size=4
+  final_gender_code: vocab_size=4
+  age_level: vocab_size=4
+  pvalue_level: vocab_size=4
+  shopping_level: vocab_size=4
+  occupation: vocab_size=4
+  new_user_class_level: vocab_size=4
+  cate_id: vocab_size=6
+  campaign_id: vocab_size=6
+  customer_id: vocab_size=6
+  brand: vocab_size=6
+  price_bucket: vocab_size=5
+  pid: vocab_size=3
+
+[Step 4/9] Determine train/valid/test based on date ratio
+  Total days: 9 (2017-05-11 ~ 2017-05-19)
+  train: 7 day 2017-05-11 ~ 2017-05-17
+  valid: 1 days 2017-05-18 ~ 2017-05-18
+  test: 1 days 2017-05-19 ~ 2017-05-19
+
+[Step 5/9] Construct global ID mapping and encoded static features
+  users=2, ads=4
+
+[Step 6/9] Encode partition by partition + split by date + write block data/user_info
+  partition   1/1: accumulated 37 rows
+  train=35 valid=1 test=1 total=37
+
+[Step 7/9] Build item_info for each block
+  [Build item_info] train
+  [Build item_info] valid
+  [Build item_info] test
+
+[Step 8/9] Save meta_data + block_manifest
+  [Saved] meta_data.json
+  [Saved] block_manifest.json
+
+[Step 9/9] Clean up temporary files
+
+======================================================================
+  Taobao Preprocess Done (multi-task label + split by date ratio + blocked output + OOV filtering)
+======================================================================
+Output directory: <REPO>/work/synthetic_pair/with_buy/data/Taobao_Action
+{
+    "dataset": "Ali_Display_Ad_Click / Taobao",
+    "sample_size": {
+        "total": 37,
+        "train": 35,
+        "valid": 1,
+        "test": 1,
+        "phase1_total_interactions": 37
+    },
+    "split_by_date": {
+        "timezone": "Asia/Shanghai",
+        "timestamp_unit": "s",
+        "train_days": 7,
+        "train_range": "2017-05-11 ~ 2017-05-17",
+        "valid_days": 1,
+        "valid_range": "2017-05-18 ~ 2017-05-18",
+        "test_days": 1,
+        "test_range": "2017-05-19 ~ 2017-05-19",
+        "rule": "Sort by raw_sample date and split according to train/valid/test ratio; the official 8-day data defaults to about 6/1/1."
+    },
+    "behavior_log_usage": {
+        "used": true,
+        "label_columns": [
+            "cart",
+            "fav",
+            "buy"
+        ],
+        "stats": {
+            "raw_rows": 2,
+            "kept_rows": 1,
+            "label_counts": {
+                "cart": 0,
+                "fav": 0,
+                "buy": 1
+            }
+        },
+        "match_key": [
+            "user_id",
+            "cate_id",
+            "brand"
+        ],
+        "behavior_label_window_seconds": 86400,
+        "rule": "raw_sample is first mapped to ad_feature.cate_id/brand through adgroup_id; for each exposure sample, if the same user_id + cate_id + brand appears within behavior_label_window_seconds seconds after exposure time_stamp, the corresponding btag will be set to 1, otherwise it will be 0.",
+        "note": "behavior_log does not contain adgroup_id, so this is category/brand granularity, behavioral supervision within the post-exposure time window, not a direct label at the advertising ID granularity.",
+        "retain_transition_timestamps": false,
+        "transition_time_columns": [],
+        "transition_edge_columns": []
+    },
+    "user_filtering": {
+        "min_user_interactions": 10,
+        "valid_users": 2,
+        "dropped_users": 0
+    },
+    "oov_filter": {
+        "min_feat_count": 1,
+        "applied_to": [
+            "cms_segid",
+            "cms_group_id",
+            "final_gender_code",
+            "age_level",
+            "pvalue_level",
+            "shopping_level",
+            "occupation",
+            "new_user_class_level",
+            "cate_id",
+            "campaign_id",
+            "customer_id",
+            "brand",
+            "price_bucket"
+        ],
+        "rule": "The uniform mapping of feature value occurrences < min_feat_count is 0 (unknown/padding)",
+        "freq_source": "Based on the number of occurrences of user/item in raw_sample * static feature value statistics"
+    },
+    "blocked_layout": {
+        "n_user_parts": 1,
+        "train_blocks": 1,
+        "valid_blocks": 1,
+        "test_blocks": 1,
+        "train": {
+            "data_dir": "train/data",
+            "user_info_dir": "train/user_info",
+            "item_info_dir": "train/item_info"
+        },
+        "valid": {
+            "data_dir": "valid/data",
+            "user_info_dir": "valid/user_info",
+            "item_info_dir": "valid/item_info"
+        },
+        "test": {
+            "data_dir": "test/data",
+            "user_info_dir": "test/user_info",
+            "item_info_dir": "test/item_info"
+        },
+        "transition_info_dir": null,
+        "block_pair_rule": "Under the same split, data/user_info/item_info uses the same part-xxxxx number for paired reading.",
+        "local_index_rule": {
+            "user_index": "block-local dense index, starts from 0",
+            "item_index": "block-local dense index, 0 reserved for padding",
+            "user_id": "global feature id, consistent across blocks",
+            "item_id": "global feature id, consistent across blocks"
+        }
+    },
+    "vocab_size": {
+        "user_index": 2,
+        "item_index": 5,
+        "user_id": 3,
+        "item_id": 5,
+        "action": 17,
+        "timestamp": 0,
+        "is_weekend": 3,
+        "hour": 25,
+        "cms_segid": 4,
+        "cms_group_id": 4,
+        "final_gender_code": 4,
+        "age_level": 4,
+        "pvalue_level": 4,
+        "shopping_level": 4,
+        "occupation": 4,
+        "new_user_class_level": 4,
+        "cate_id": 6,
+        "campaign_id": 6,
+        "customer_id": 6,
+        "brand": 6,
+        "price_bucket": 5,
+        "pid": 3
+    },
+    "label": [
+        "is_click",
+        "cart",
+        "fav",
+        "buy"
+    ],
+    "action_vocab": {
+        "buy": 1,
+        "cart": 2,
+        "cart|buy": 3,
+        "cart|fav": 4,
+        "cart|fav|buy": 5,
+        "exposure": 6,
+        "fav": 7,
+        "fav|buy": 8,
+        "is_click": 9,
+        "is_click|buy": 10,
+        "is_click|cart": 11,
+        "is_click|cart|buy": 12,
+        "is_click|cart|fav": 13,
+        "is_click|cart|fav|buy": 14,
+        "is_click|fav": 15,
+        "is_click|fav|buy": 16
+    },
+    "action_vocab_desc": "The encoded multi-task action vocabulary is used by the dataloader to construct task-specific token masks based on full_action_seq.",
+    "user_info_schema": {
+        "fields": [
+            "user_index",
+            "full_item_seq",
+            "full_action_seq",
+            "full_timestamp_seq"
+        ],
+        "full_timestamp_seq_desc": "chronological sequence of raw_sample time_stamp",
+        "desc": "The item index in user_index / full_item_seq is a block-local index; full_action_seq / full_timestamp_seq is a global time order sequence."
+    },
+    "item_info_schema": {
+        "fields": [
+            "item_index",
+            "item_id",
+            "cate_id",
+            "campaign_id",
+            "customer_id",
+            "brand",
+            "price_bucket"
+        ],
+        "desc": "item_index is block-local index; item_id is global item feature id."
+    },
+    "feature_schema": {
+        "user_static_features": [
+            "cms_segid",
+            "cms_group_id",
+            "final_gender_code",
+            "age_level",
+            "pvalue_level",
+            "shopping_level",
+            "occupation",
+            "new_user_class_level"
+        ],
+        "context_features": [
+            "pid",
+            "is_weekend",
+            "hour"
+        ],
+        "item_static_features": [
+            "cate_id",
+            "campaign_id",
+            "customer_id",
+            "brand",
+            "price_bucket"
+        ],
+        "label_columns": [
+            "is_click",
+            "cart",
+            "fav",
+            "buy"
+        ]
+    },
+    "max_len": {
+        "full_item_seq": 23,
+        "full_action_seq": 23,
+        "full_timestamp_seq": 23
+    }
+}
+{
   "intervention_effective": true,
   "B_input_changed": true
 }

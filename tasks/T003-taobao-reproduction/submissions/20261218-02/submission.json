@@ -1,0 +1,21 @@
+{
+  "id": "20261218-02",
+  "author": "zehaoguo",
+  "submitted_at": "2026-12-18T18:10:56+00:00",
+  "stage": "blocked",
+  "summary": "数据指纹与历史记录 7 项全部一致；预测时点可知性核查不通过：历史 cart/fav/buy 位编码曝光后 86400 秒窗口，预测时点约 47%~66% 历史位置窗口未关闭，合成成对检查确认未来 buy 会改变目标样本输入与预测。按学生要求训练继续，仅作已知泄漏下的功能复现。",
+  "report": "report.md",
+  "code_commit": "f772ca42f2d7ffedcfe7f63283cbe32108abc18b",
+  "command": "python -I tasks/T003-taobao-reproduction/scripts/data_fingerprint.py <DATA_ROOT>/Taobao_Action <OUT>/data_fingerprint.json && python -I tasks/T003-taobao-reproduction/scripts/real_data_knowability.py <DATA_ROOT>/Taobao_Action <OUT>/real_data_knowability.json 100 && python -I tasks/T003-taobao-reproduction/scripts/synthetic_pair_check.py <REPO> <OUT>",
+  "config": "preprocess: tasks/T003-taobao-reproduction/scripts/run_preprocess.sh（参数同 HISTORICAL_REPRODUCTION.md）",
+  "evidence": [
+    "evidence/data_fingerprint.json",
+    "evidence/real_data_knowability.json",
+    "evidence/synthetic_pair_report.json",
+    "evidence/synthetic_pair_stdout.txt"
+  ],
+  "blockers": [
+    "预处理构造导致历史 action 特征含预测时点之后的信息；是否修复及修复口径需导师决定"
+  ],
+  "next_step": "周一向导师报告泄漏，确认修复方案（关闭窗口过滤 / 保留行为时间 / 仅 click）以及验收是否调整。"
+}
