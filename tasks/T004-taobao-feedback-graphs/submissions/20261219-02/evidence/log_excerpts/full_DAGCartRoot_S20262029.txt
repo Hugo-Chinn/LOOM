@@ -1,0 +1,15 @@
+2026-12-19 19:07:38,443 P36979 INFO Total number of parameters: 33236036.
+2026-12-19 19:07:38,480 P36979 INFO Train samples: total/17822296, blocks/32
+2026-12-19 19:07:38,491 P36979 INFO Validation samples: total/2871767, blocks/8
+2026-12-19 19:07:38,491 P36979 INFO Start training: 2161 local batches/epoch
+2026-12-19 19:14:36,763 P36979 INFO Evaluation @epoch 1 - batch 2161: 
+2026-12-19 19:15:08,255 P36979 INFO [Task: cart][Metrics] AUC: 0.810029 - logloss: 0.021962
+2026-12-19 19:15:10,511 P36979 INFO [Task: fav][Metrics] AUC: 0.832578 - logloss: 0.016038
+2026-12-19 19:15:12,203 P36979 INFO [Task: buy][Metrics] AUC: 0.830121 - logloss: 0.009508
+2026-12-19 19:15:12,598 P36979 INFO Save best model: monitor(max)=0.780555
+2026-12-19 19:15:12,876 P36979 INFO Load best model: $REPO/runs_local/T004/runs/full_DAGCartRoot_S20262029/out/Taobao_Action/DAGCartRoot_S20262029_causal.model
+2026-12-19 19:15:13,533 P36979 INFO ******** Test evaluation ********
+2026-12-19 19:15:13,561 P36979 INFO Test samples: total/2907238, blocks/8
+2026-12-19 19:15:45,702 P36979 INFO [Task: cart][Metrics] logloss: 0.019144 - AUC: 0.799912
+2026-12-19 19:15:47,257 P36979 INFO [Task: fav][Metrics] logloss: 0.014361 - AUC: 0.821645
+2026-12-19 19:15:48,848 P36979 INFO [Task: buy][Metrics] logloss: 0.006730 - AUC: 0.815905

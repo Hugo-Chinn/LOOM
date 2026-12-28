@@ -1,0 +1,29 @@
+{
+  "id": "20261219-02",
+  "author": "T004 学生（GitHub 用户名待上传时填写）",
+  "submitted_at": "2026-12-19T19:50:00+00:00",
+  "stage": "analysis",
+  "summary": "在 causal 输入口径下完成 7 个固定图 × 4 seeds 共 28 个 run，全部成功，参数量相同（33,236,036），均为 1 epoch、2161 步。以 Test AUC 为主指标、按预登记规则判读：没有候选在四个任务上一致优于 DAGTrue。主候选 DAGCartRoot 的 is_click AUC 判为收益（+0.0037，最小一对 +0.0001），fav AUC 判为回退（−0.0047）。DAGChainTrue 的 is_click AUC 与 logloss 判为收益；DAGChainShuffle 的 fav AUC，以及 DAGFavRoot、DAGChainReverse 的 cart logloss 判为回退；其余无可区分差异。48 项比较中 8 项四对同号，若结构无效预计约 6 项，因此单项判读只算 4 个 seed 下的观察。换图同时改变监督覆盖，差异不能单独归因于传播路径。",
+  "report": "report.md",
+  "code_commit": "无 git 仓库：基线文件 + 补丁 ../20261219-01/evidence/t004_causal_visibility.patch，哈希见 ../20261219-01/evidence/SHA256SUMS",
+  "command": "CUDA_VISIBLE_DEVICES=$GPU timeout 3600 python research/run_expid.py --config $CFG --expid {STRUCT}_S{SEED}_causal --gpu 0（由 run_queue.sh 调度，配置由 build_run_config.py 生成）",
+  "config": "evidence/configs/",
+  "evidence": [
+    "evidence/formal_results.csv",
+    "evidence/formal_results.json",
+    "evidence/paired_analysis.md",
+    "evidence/paired_analysis.json",
+    "evidence/graph_coverage.json",
+    "evidence/ARTIFACT_SHA256SUMS",
+    "evidence/configs/full_DAGTrue_S20262027/model_config.yaml",
+    "evidence/configs/full_DAGCartRoot_S20262027/model_config.yaml",
+    "evidence/log_excerpts/full_DAGTrue_S20262027.txt",
+    "evidence/reload_gpu/DAGTrue.json",
+    "evidence/trial_results.csv",
+    "evidence/SHA256SUMS"
+  ],
+  "blockers": [
+    "remote_results 中的完整日志与 checkpoint 尚未核实导师可读"
+  ],
+  "next_step": "待导师审阅：是否增加 seed 或延长训练以检验 is_click/fav 方向，是否以 supervision_mode=final 分离监督覆盖的作用；获发布授权后由学生手动上传 GitHub 并创建 PR。"
+}

@@ -1,0 +1,4 @@
+start=2026-12-19T19:31:28+00:00
+struct=DAGChainReverse seed=20262030 blocks_limit=0 gpu=2 limit=3600s
+cmd=CUDA_VISIBLE_DEVICES=2 python research/run_expid.py --config $REPO/runs_local/T004/runs/full_DAGChainReverse_S20262030/config --expid DAGChainReverse_S20262030_causal --gpu 0
+exit=0 end=2026-12-19T19:40:58+00:00

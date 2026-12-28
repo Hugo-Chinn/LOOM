@@ -1,0 +1,108 @@
+{
+  "full": {
+    "A_buy_label_with_vs_without": [
+      1.0,
+      0.0
+    ],
+    "intervention_effective": true,
+    "B": {
+      "action_identical": false,
+      "mask_identical": true,
+      "mm_identical": false,
+      "seq_in_identical": false,
+      "att_mask_identical": true,
+      "pooled_identical": false,
+      "pred_max_abs_diff": 0.00025531649589538574,
+      "history_action_ids_with": [
+        9,
+        6,
+        6,
+        10,
+        0
+      ],
+      "history_action_ids_without": [
+        9,
+        6,
+        6,
+        9,
+        0
+      ]
+    },
+    "C_after_buy": {
+      "action_identical": false,
+      "mask_identical": true,
+      "mm_identical": false,
+      "seq_in_identical": false,
+      "att_mask_identical": true,
+      "pooled_identical": false,
+      "pred_max_abs_diff": 0.0002581477165222168,
+      "history_action_ids_with": [
+        6,
+        6,
+        10,
+        6,
+        0
+      ],
+      "history_action_ids_without": [
+        6,
+        6,
+        9,
+        6,
+        0
+      ]
+    }
+  },
+  "causal": {
+    "A_buy_label_with_vs_without": [
+      1.0,
+      0.0
+    ],
+    "intervention_effective": true,
+    "B": {
+      "action_identical": true,
+      "mask_identical": true,
+      "mm_identical": true,
+      "seq_in_identical": true,
+      "att_mask_identical": true,
+      "pooled_identical": true,
+      "pred_max_abs_diff": 0.0,
+      "history_action_ids_with": [
+        9,
+        6,
+        6,
+        9,
+        0
+      ],
+      "history_action_ids_without": [
+        9,
+        6,
+        6,
+        9,
+        0
+      ]
+    },
+    "C_after_buy": {
+      "action_identical": false,
+      "mask_identical": true,
+      "mm_identical": false,
+      "seq_in_identical": false,
+      "att_mask_identical": true,
+      "pooled_identical": false,
+      "pred_max_abs_diff": 0.00022727251052856445,
+      "history_action_ids_with": [
+        6,
+        6,
+        10,
+        6,
+        0
+      ],
+      "history_action_ids_without": [
+        6,
+        6,
+        9,
+        6,
+        0
+      ]
+    }
+  }
+}

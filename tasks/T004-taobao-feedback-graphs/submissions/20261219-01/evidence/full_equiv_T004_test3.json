@@ -1,0 +1,12 @@
+{
+ "split": "test",
+ "block": 3,
+ "rows": 4096,
+ "equal": {
+  "batch_dict": true,
+  "item_dict": true,
+  "mask": true,
+  "multi_masks": true
+ },
+ "all_equal": true
+}

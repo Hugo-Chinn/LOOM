@@ -1,0 +1,34 @@
+{
+  "root": "<masked>",
+  "split": "test",
+  "block": 0,
+  "samples": 60000,
+  "mode": "causal",
+  "has_event_time_columns": true,
+  "visible_future_feedback_positions": {
+    "cart": 0,
+    "fav": 0,
+    "buy": 0
+  },
+  "undeterminable_open_window_positions": 0,
+  "per_task": {
+    "cart": {
+      "base_rate": 0.0030666666666666668,
+      "flag_share": 0.0013166666666666667,
+      "p_y1_given_flag": 0.08860759493670886,
+      "positives_flagged": 0.03804347826086957
+    },
+    "fav": {
+      "base_rate": 0.0024,
+      "flag_share": 0.0008166666666666667,
+      "p_y1_given_flag": 0.061224489795918366,
+      "positives_flagged": 0.020833333333333332
+    },
+    "buy": {
+      "base_rate": 0.0010833333333333333,
+      "flag_share": 0.0,
+      "p_y1_given_flag": null,
+      "positives_flagged": 0.0
+    }
+  }
+}

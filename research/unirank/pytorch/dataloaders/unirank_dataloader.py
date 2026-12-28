@@ -277,6 +277,9 @@ class UniRankDataloader(DataLoader):
         self.split = split
 
         self.block_cache_size = kwargs.pop("block_cache_size", 2)
+        # T004: "full" keeps the historical behaviour; "causal" hides history feedback
+        # that is not yet observable at the target exposure time (see BlockedBatchCollator).
+        self.history_feedback_visibility = kwargs.pop("history_feedback_visibility", "full")
 
         user_info = resolve_side_info_path(
             split=self.split,
@@ -323,7 +326,8 @@ class UniRankDataloader(DataLoader):
             user_info=user_info,
             item_info=item_info,
             padding=padding,
-            cache_size=self.block_cache_size
+            cache_size=self.block_cache_size,
+            history_feedback_visibility=self.history_feedback_visibility,
         )
 
         # In blocked mode, the dataset has been split according to rank, and sampler is not used.
@@ -372,8 +376,14 @@ class BlockedBatchCollator(object):
     blocked version:
     Only the user_info/item_info of the current block is cached each time to avoid reading the entire side-info at once.
     """
+    CAUSAL_EVENT_LABELS = ("cart", "fav", "buy")
+
     def __init__(self, feature_map, max_len, column_index, user_info, item_info,
-                 padding="pre", cache_size=2):
+                 padding="pre", cache_size=2, history_feedback_visibility="full"):
+        if history_feedback_visibility not in ("full", "causal"):
+            raise ValueError(
+                f"history_feedback_visibility must be 'full' or 'causal', got {history_feedback_visibility!r}")
+        self.history_feedback_visibility = history_feedback_visibility
         self.feature_map = feature_map
         self.max_len = max_len
         self.padding = padding
@@ -398,7 +408,63 @@ class BlockedBatchCollator(object):
             )
 
         self.action_task_table = self._build_action_task_table(action_vocab)
+        if self.history_feedback_visibility == "causal":
+            self._build_causal_action_tables(action_vocab)
         self.side_cache = OrderedDict()
+
+    def _build_causal_action_tables(self, action_vocab):
+        """Action code <-> (is_click, cart, fav, buy) bit tables for causal masking."""
+        bit_names = ["is_click"] + list(self.CAUSAL_EVENT_LABELS)
+        max_action_id = max(int(v) for v in action_vocab.values())
+        code_to_bits = np.zeros((max_action_id + 1, len(bit_names)), dtype=bool)
+        bits_to_code = np.zeros(1 << len(bit_names), dtype=np.int64)
+        for name, code in action_vocab.items():
+            parts = set() if name == "exposure" else set(str(name).split("|"))
+            unknown = parts - set(bit_names)
+            if unknown:
+                raise ValueError(f"Unsupported action name for causal visibility: {name}")
+            pattern = 0
+            for i, b in enumerate(bit_names):
+                if b in parts:
+                    code_to_bits[int(code), i] = True
+                    pattern |= 1 << i
+            bits_to_code[pattern] = int(code)
+        if "exposure" not in action_vocab or len(action_vocab) != (1 << len(bit_names)):
+            raise ValueError("Causal visibility requires the complete 16-entry Taobao action vocabulary.")
+        self.causal_code_to_bits = code_to_bits
+        self.causal_bits_to_code = bits_to_code
+        self.causal_pow2 = (1 << np.arange(len(bit_names))).astype(np.int64)
+
+    def _apply_causal_visibility(self, batch_item_seqs, batch_action_seqs, side, user_row_ids, seq_lens):
+        """Rewrite history action codes so only feedback observable before the target time remains.
+
+        Rules (target exposure time t = full_timestamp_seq[seq_len]):
+          * history positions with exposure time >= t keep the item but lose all feedback (exposure only);
+          * is_click of history positions with exposure time < t stays visible (click time is not
+            recorded in raw_sample; assumed to occur before the next exposure);
+          * cart/fav/buy of a history position stays visible only if its first matched event time
+            is known and strictly earlier than t.
+        """
+        ts_seqs = side["user_timestamp_seqs"][user_row_ids]
+        hist_ts = self._fast_pad(ts_seqs, seq_lens)
+        target_ts = np.empty(len(user_row_ids), dtype=np.int64)
+        for i in range(len(user_row_ids)):
+            target_ts[i] = int(ts_seqs[i][int(seq_lens[i])])
+        t = target_ts[:, None]
+        valid = batch_item_seqs > 0
+        before = valid & (hist_ts < t)
+
+        bits = self.causal_code_to_bits[batch_action_seqs]  # B x L x 4
+        new_bits = np.zeros_like(bits)
+        new_bits[..., 0] = bits[..., 0] & before
+        for j, label in enumerate(self.CAUSAL_EVENT_LABELS, start=1):
+            ev = self._fast_pad(side[f"user_first_{label}_seqs"][user_row_ids], seq_lens)
+            if (bits[..., j] & valid & (ev < 0)).any():
+                raise ValueError(f"{label} bit set without a recorded event time; data is inconsistent.")
+            new_bits[..., j] = bits[..., j] & before & (ev >= 0) & (ev < t)
+        pattern = (new_bits.astype(np.int64) * self.causal_pow2).sum(-1)
+        out = self.causal_bits_to_code[pattern]
+        return np.where(valid, out, 0).astype(batch_action_seqs.dtype, copy=False)
 
     def _build_action_task_table(self, action_vocab):
         max_action_id = max(int(v) for v in action_vocab.values()) if len(action_vocab) > 0 else 0
@@ -435,6 +501,16 @@ class BlockedBatchCollator(object):
             return value
 
         need_user_cols = ["user_index", "full_item_seq", "full_action_seq"]
+        if self.history_feedback_visibility == "causal":
+            causal_cols = ["full_timestamp_seq"] + [
+                f"full_first_{label}_time_seq" for label in self.CAUSAL_EVENT_LABELS]
+            user_schema = set(pq.read_schema(str(user_info_file)).names)
+            missing = [c for c in causal_cols if c not in user_schema]
+            if missing:
+                raise ValueError(
+                    f"history_feedback_visibility=causal needs {missing} in {user_info_file}; "
+                    "rerun preprocessing with --retain_transition_timestamps.")
+            need_user_cols = need_user_cols + causal_cols
         user_df = pd.read_parquet(user_info_file, columns=need_user_cols)
         user_df = user_df.set_index("user_index").sort_index()
 
@@ -500,6 +576,10 @@ class BlockedBatchCollator(object):
             "item_row_lookup": item_row_lookup,
             "item_tensors": item_tensors,
         }
+        if self.history_feedback_visibility == "causal":
+            side_info["user_timestamp_seqs"] = user_df["full_timestamp_seq"].to_numpy()
+            for label in self.CAUSAL_EVENT_LABELS:
+                side_info[f"user_first_{label}_seqs"] = user_df[f"full_first_{label}_time_seq"].to_numpy()
 
         self.side_cache[cache_key] = side_info
         while len(self.side_cache) > self.cache_size:
@@ -549,6 +629,9 @@ class BlockedBatchCollator(object):
 
         batch_item_seqs = self._fast_pad(user_item_seqs, seq_lens)
         batch_action_seqs = self._fast_pad(user_action_seqs, seq_lens)
+        if self.history_feedback_visibility == "causal":
+            batch_action_seqs = self._apply_causal_visibility(
+                batch_item_seqs, batch_action_seqs, side, user_row_ids, seq_lens)
 
         mask = torch.from_numpy((batch_item_seqs > 0).astype(np.float32))
 

@@ -1,0 +1,139 @@
+Taobao_Action:
+  block_cache_size: 2
+  blocked: true
+  data_format: parquet
+  data_root: $REPO/runs_local/T004/runs/full_DAGCartRoot_S20262028/data
+  feature_cols:
+  - active: true
+    dtype: int
+    name: user_index
+    type: meta
+  - active: true
+    dtype: int
+    name: item_index
+    type: meta
+  - active: true
+    dtype: int
+    name: seq_len
+    type: meta
+  - active: true
+    dtype: int
+    name: user_id
+    type: categorical
+    vocab_size: 470571
+  - active: true
+    dtype: int
+    name: item_id
+    source: item
+    type: categorical
+    vocab_size: 846812
+  - active: true
+    dtype: int
+    name: cate_id
+    source: item
+    type: categorical
+    vocab_size: 6409
+  - active: true
+    dtype: int
+    name: campaign_id
+    source: item
+    type: categorical
+    vocab_size: 354106
+  - active: true
+    dtype: int
+    name: customer_id
+    source: item
+    type: categorical
+    vocab_size: 220826
+  - active: true
+    dtype: int
+    name: brand
+    source: item
+    type: categorical
+    vocab_size: 88145
+  - active: true
+    dtype: int
+    name: price_bucket
+    source: item
+    type: categorical
+    vocab_size: 11
+  - active: true
+    dtype: int
+    name: cms_segid
+    type: categorical
+    vocab_size: 99
+  - active: true
+    dtype: int
+    name: cms_group_id
+    type: categorical
+    vocab_size: 15
+  - active: true
+    dtype: int
+    name: final_gender_code
+    type: categorical
+    vocab_size: 4
+  - active: true
+    dtype: int
+    name: age_level
+    type: categorical
+    vocab_size: 9
+  - active: true
+    dtype: int
+    name: pvalue_level
+    type: categorical
+    vocab_size: 5
+  - active: true
+    dtype: int
+    name: shopping_level
+    type: categorical
+    vocab_size: 5
+  - active: true
+    dtype: int
+    name: occupation
+    type: categorical
+    vocab_size: 4
+  - active: true
+    dtype: int
+    name: new_user_class_level
+    type: categorical
+    vocab_size: 6
+  - active: true
+    dtype: int
+    name: pid
+    type: categorical
+    vocab_size: 4
+  - active: true
+    dtype: int
+    name: is_weekend
+    type: categorical
+    vocab_size: 3
+  - active: true
+    dtype: int
+    name: hour
+    type: categorical
+    vocab_size: 25
+  - active: true
+    dtype: int
+    name: action
+    source: action
+    type: categorical
+    vocab_size: 17
+  label_col:
+  - dtype: float
+    name: is_click
+  - dtype: float
+    name: cart
+  - dtype: float
+    name: fav
+  - dtype: float
+    name: buy
+  rebuild_dataset: false
+  test_data: $REPO/runs_local/T004/runs/full_DAGCartRoot_S20262028/data/Taobao_Action/test/data
+  test_item_info: $REPO/runs_local/T004/runs/full_DAGCartRoot_S20262028/data/Taobao_Action/test/item_info
+  test_user_info: $REPO/runs_local/T004/runs/full_DAGCartRoot_S20262028/data/Taobao_Action/test/user_info
+  train_data: $REPO/runs_local/T004/runs/full_DAGCartRoot_S20262028/data/Taobao_Action/train/data
+  train_item_info: $REPO/runs_local/T004/runs/full_DAGCartRoot_S20262028/data/Taobao_Action/train/item_info
+  train_user_info: $REPO/runs_local/T004/runs/full_DAGCartRoot_S20262028/data/Taobao_Action/train/user_info
+  valid_data: $REPO/runs_local/T004/runs/full_DAGCartRoot_S20262028/data/Taobao_Action/valid/data
+  valid_item_info: $REPO/runs_local/T004/runs/full_DAGCartRoot_S20262028/data/Taobao_Action/valid/item_info
+  valid_user_info: $REPO/runs_local/T004/runs/full_DAGCartRoot_S20262028/data/Taobao_Action/valid/user_info

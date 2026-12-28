@@ -1,0 +1,4 @@
+start=2026-12-19T19:14:07+00:00
+struct=DAGSinkSwap seed=20262029 blocks_limit=0 gpu=6 limit=3600s
+cmd=CUDA_VISIBLE_DEVICES=6 python research/run_expid.py --config $REPO/runs_local/T004/runs/full_DAGSinkSwap_S20262029/config --expid DAGSinkSwap_S20262029_causal --gpu 0
+exit=0 end=2026-12-19T19:21:18+00:00

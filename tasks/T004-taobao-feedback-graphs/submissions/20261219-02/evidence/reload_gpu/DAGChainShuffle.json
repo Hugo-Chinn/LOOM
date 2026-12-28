@@ -1,0 +1,34 @@
+{
+ "run": "trial_DAGChainShuffle_S20262027",
+ "checkpoint": "DAGChainShuffle_S20262027_causal.model",
+ "reloaded": {
+  "is_click_logloss": 0.19149780554106882,
+  "is_click_AUC": 0.5506262224404832,
+  "cart_logloss": 0.021261621318125177,
+  "cart_AUC": 0.657948501444771,
+  "fav_logloss": 0.015502293909498262,
+  "fav_AUC": 0.633341760499286,
+  "buy_logloss": 0.007276103103578302,
+  "buy_AUC": 0.6474472248348759,
+  "logloss": 0.058884455968067635,
+  "AUC": 0.6223409273048541
+ },
+ "logged_test": {
+  "is_click": {
+   "logloss": 0.191498,
+   "AUC": 0.550626
+  },
+  "cart": {
+   "logloss": 0.021262,
+   "AUC": 0.657949
+  },
+  "fav": {
+   "logloss": 0.015502,
+   "AUC": 0.633342
+  },
+  "buy": {
+   "logloss": 0.007276,
+   "AUC": 0.647447
+  }
+ }
+}

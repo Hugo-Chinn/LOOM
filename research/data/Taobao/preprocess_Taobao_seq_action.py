@@ -105,6 +105,7 @@ TRANSITION_EDGE_COLUMNS = [
     "edge_click_buy_direct",
 ]
 TRANSITION_REFERENCE_COLUMNS = ["source_row_id", "exposure_time"]
+USER_INFO_EVENT_TIME_COLUMNS = [f"full_first_{label}_time_seq" for label in BEHAVIOR_LABEL_COLUMNS]
 
 USER_ID_COL = "user_id"
 ITEM_ID_COL = "adgroup_id"
@@ -977,6 +978,10 @@ def process_partition(
                 "full_item_seq": gdf["item_index"].astype(int).tolist(),
                 "full_action_seq": gdf["action"].astype(int).tolist(),
                 "full_timestamp_seq": gdf["time_stamp"].astype(np.int64).tolist(),
+                **({
+                    f"full_first_{label}_time_seq": gdf[f"first_{label}_time"].astype(np.int64).tolist()
+                    for label in BEHAVIOR_LABEL_COLUMNS
+                } if retain_transition_timestamps else {}),
             }
         )
 
@@ -1104,14 +1109,18 @@ class SplitBlockManager:
             if not isinstance(g_time_seq, (list, tuple, np.ndarray)):
                 g_time_seq = []
 
-            out_ui_rows.append(
-                {
-                    "user_index": np.int32(l_user),
-                    "full_item_seq": [int(x) for x in l_item_seq],
-                    "full_action_seq": [int(x) for x in g_action_seq],
-                    "full_timestamp_seq": [int(x) for x in g_time_seq],
-                }
-            )
+            ui_out = {
+                "user_index": np.int32(l_user),
+                "full_item_seq": [int(x) for x in l_item_seq],
+                "full_action_seq": [int(x) for x in g_action_seq],
+                "full_timestamp_seq": [int(x) for x in g_time_seq],
+            }
+            # T004: optional per-exposure first future event times (-1 = none in window),
+            # used by the dataloader to hide history feedback not yet known at prediction time.
+            for col in USER_INFO_EVENT_TIME_COLUMNS:
+                if col in row:
+                    ui_out[col] = [int(x) for x in row[col]]
+            out_ui_rows.append(ui_out)
 
         out_df = split_df.copy()
         out_df["user_index"] = out_df["user_index"].map(self.user_maps[bid]).astype(np.int32)
@@ -1507,7 +1516,13 @@ def preprocess_and_split(
         "action_vocab": {k: int(v) for k, v in action_name2code.items()},
         "action_vocab_desc": "The encoded multi-task action vocabulary is used by the dataloader to construct task-specific token masks based on full_action_seq.",
         "user_info_schema": {
-            "fields": ["user_index", "full_item_seq", "full_action_seq", "full_timestamp_seq"],
+            "fields": ["user_index", "full_item_seq", "full_action_seq", "full_timestamp_seq"]
+            + (USER_INFO_EVENT_TIME_COLUMNS if retain_transition_timestamps else []),
+            "event_time_seq_desc": (
+                "full_first_<label>_time_seq: first matched behavior_log time at or after each exposure "
+                "within the label window, -1 if none; aligned with full_timestamp_seq"
+                if retain_transition_timestamps else None
+            ),
             "full_timestamp_seq_desc": "chronological sequence of raw_sample time_stamp",
             "desc": "The item index in user_index / full_item_seq is a block-local index; full_action_seq / full_timestamp_seq is a global time order sequence.",
         },

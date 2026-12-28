@@ -1,0 +1,377 @@
+{
+ "rows": 96000,
+ "hist_positions": 4807992,
+ "same_ts_positions": 253214,
+ "after_t_positions": 0,
+ "causal_violations": {
+  "is_click": 0,
+  "cart": 0,
+  "fav": 0,
+  "buy": 0
+ },
+ "causal_mismatch_vs_reference": 0,
+ "non_action_tensor_mismatch": 0,
+ "full_mode_unobservable_visible": {
+  "is_click": 10319,
+  "cart": 4441,
+  "fav": 3407,
+  "buy": 2200
+ },
+ "full_visible": {
+  "is_click": 202855,
+  "cart": 17152,
+  "fav": 13407,
+  "buy": 6659
+ },
+ "causal_visible": {
+  "is_click": 192536,
+  "cart": 12711,
+  "fav": 10000,
+  "buy": 4459
+ },
+ "blocks": [
+  {
+   "split": "train",
+   "block": "part-00000.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00001.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00002.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00003.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00004.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00005.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00006.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00007.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00008.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00009.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00010.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00011.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00012.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00013.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00014.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00015.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00016.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00017.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00018.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00019.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00020.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00021.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00022.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00023.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00024.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00025.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00026.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00027.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00028.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00029.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00030.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "train",
+   "block": "part-00031.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "valid",
+   "block": "part-00000.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "valid",
+   "block": "part-00001.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "valid",
+   "block": "part-00002.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "valid",
+   "block": "part-00003.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "valid",
+   "block": "part-00004.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "valid",
+   "block": "part-00005.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "valid",
+   "block": "part-00006.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "valid",
+   "block": "part-00007.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "test",
+   "block": "part-00000.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "test",
+   "block": "part-00001.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "test",
+   "block": "part-00002.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "test",
+   "block": "part-00003.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "test",
+   "block": "part-00004.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "test",
+   "block": "part-00005.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "test",
+   "block": "part-00006.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  },
+  {
+   "split": "test",
+   "block": "part-00007.parquet",
+   "rows": 2000,
+   "violations": 0,
+   "mismatch": 0
+  }
+ ],
+ "passed": true,
+ "config": {
+  "max_len": 100,
+  "rows_per_block": 2000,
+  "seed": 20261219,
+  "data_root": "<T004 causal preprocessed>"
+ }
+}

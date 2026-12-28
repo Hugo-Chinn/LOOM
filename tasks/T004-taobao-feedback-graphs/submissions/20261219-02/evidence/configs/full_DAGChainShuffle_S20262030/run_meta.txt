@@ -1,0 +1,4 @@
+start=2026-12-19T19:34:08+00:00
+struct=DAGChainShuffle seed=20262030 blocks_limit=0 gpu=1 limit=3600s
+cmd=CUDA_VISIBLE_DEVICES=1 python research/run_expid.py --config $REPO/runs_local/T004/runs/full_DAGChainShuffle_S20262030/config --expid DAGChainShuffle_S20262030_causal --gpu 0
+exit=0 end=2026-12-19T19:41:54+00:00

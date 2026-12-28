@@ -1,0 +1,28 @@
+{
+  "expid": "DAGTrue_S20262029_causal",
+  "structure": "DAGTrue",
+  "seed": 20262029,
+  "base_entry": "DAGTrue_S20262029",
+  "graph_source": "DAGTrue_S20262029",
+  "behavior_graph": {
+    "buy": [
+      "cart",
+      "fav"
+    ],
+    "cart": [
+      "is_click"
+    ],
+    "fav": [
+      "is_click"
+    ],
+    "is_click": []
+  },
+  "preset_non_graph_differences_vs_DAGTrue": [],
+  "changes": [
+    "behavior_graph from preset",
+    "history_feedback_visibility=causal",
+    "run-local data/checkpoint paths",
+    "Base.keep_checkpoint=true"
+  ],
+  "hist_yaml_sha256": "c4a3549d5273e35a9d6de325f05b2eeab7a9bb738d302c94b0efae06cf619a80"
+}

@@ -1,0 +1,4 @@
+start=2026-12-19T18:41:45+00:00
+struct=DAGFavRoot seed=20262027 blocks_limit=0 gpu=2 limit=3600s
+cmd=CUDA_VISIBLE_DEVICES=2 python research/run_expid.py --config $REPO/runs_local/T004/runs/full_DAGFavRoot_S20262027/config --expid DAGFavRoot_S20262027_causal --gpu 0
+exit=0 end=2026-12-19T18:49:48+00:00

@@ -1,0 +1,339 @@
+{
+ "DAGCartRoot": {
+  "graph": {
+   "buy": [
+    "is_click",
+    "fav"
+   ],
+   "cart": [],
+   "fav": [
+    "cart"
+   ],
+   "is_click": [
+    "cart"
+   ]
+  },
+  "topological_order": [
+   "cart",
+   "is_click",
+   "fav",
+   "buy"
+  ],
+  "depth": {
+   "is_click": 1,
+   "cart": 0,
+   "fav": 1,
+   "buy": 2
+  },
+  "aux_supervision_stages": {
+   "is_click": [
+    "buy"
+   ],
+   "cart": [
+    "is_click",
+    "fav",
+    "buy"
+   ],
+   "fav": [
+    "buy"
+   ],
+   "buy": []
+  },
+  "n_aux_heads": 5,
+  "fusion_nodes(>=2 parents)": [
+   "buy"
+  ],
+  "roots": [
+   "cart"
+  ],
+  "edges": 4
+ },
+ "DAGChainReverse": {
+  "graph": {
+   "buy": [],
+   "cart": [
+    "fav"
+   ],
+   "fav": [
+    "buy"
+   ],
+   "is_click": [
+    "cart"
+   ]
+  },
+  "topological_order": [
+   "buy",
+   "fav",
+   "cart",
+   "is_click"
+  ],
+  "depth": {
+   "is_click": 3,
+   "cart": 2,
+   "fav": 1,
+   "buy": 0
+  },
+  "aux_supervision_stages": {
+   "is_click": [],
+   "cart": [
+    "is_click"
+   ],
+   "fav": [
+    "cart",
+    "is_click"
+   ],
+   "buy": [
+    "fav",
+    "cart",
+    "is_click"
+   ]
+  },
+  "n_aux_heads": 6,
+  "fusion_nodes(>=2 parents)": [],
+  "roots": [
+   "buy"
+  ],
+  "edges": 3
+ },
+ "DAGChainShuffle": {
+  "graph": {
+   "buy": [
+    "is_click"
+   ],
+   "cart": [],
+   "fav": [
+    "buy"
+   ],
+   "is_click": [
+    "cart"
+   ]
+  },
+  "topological_order": [
+   "cart",
+   "is_click",
+   "buy",
+   "fav"
+  ],
+  "depth": {
+   "is_click": 1,
+   "cart": 0,
+   "fav": 3,
+   "buy": 2
+  },
+  "aux_supervision_stages": {
+   "is_click": [
+    "buy",
+    "fav"
+   ],
+   "cart": [
+    "is_click",
+    "buy",
+    "fav"
+   ],
+   "fav": [],
+   "buy": [
+    "fav"
+   ]
+  },
+  "n_aux_heads": 6,
+  "fusion_nodes(>=2 parents)": [],
+  "roots": [
+   "cart"
+  ],
+  "edges": 3
+ },
+ "DAGChainTrue": {
+  "graph": {
+   "buy": [
+    "fav"
+   ],
+   "cart": [
+    "is_click"
+   ],
+   "fav": [
+    "cart"
+   ],
+   "is_click": []
+  },
+  "topological_order": [
+   "is_click",
+   "cart",
+   "fav",
+   "buy"
+  ],
+  "depth": {
+   "is_click": 0,
+   "cart": 1,
+   "fav": 2,
+   "buy": 3
+  },
+  "aux_supervision_stages": {
+   "is_click": [
+    "cart",
+    "fav",
+    "buy"
+   ],
+   "cart": [
+    "fav",
+    "buy"
+   ],
+   "fav": [
+    "buy"
+   ],
+   "buy": []
+  },
+  "n_aux_heads": 6,
+  "fusion_nodes(>=2 parents)": [],
+  "roots": [
+   "is_click"
+  ],
+  "edges": 3
+ },
+ "DAGFavRoot": {
+  "graph": {
+   "buy": [
+    "is_click",
+    "cart"
+   ],
+   "cart": [
+    "fav"
+   ],
+   "fav": [],
+   "is_click": [
+    "fav"
+   ]
+  },
+  "topological_order": [
+   "fav",
+   "is_click",
+   "cart",
+   "buy"
+  ],
+  "depth": {
+   "is_click": 1,
+   "cart": 1,
+   "fav": 0,
+   "buy": 2
+  },
+  "aux_supervision_stages": {
+   "is_click": [
+    "buy"
+   ],
+   "cart": [
+    "buy"
+   ],
+   "fav": [
+    "is_click",
+    "cart",
+    "buy"
+   ],
+   "buy": []
+  },
+  "n_aux_heads": 5,
+  "fusion_nodes(>=2 parents)": [
+   "buy"
+  ],
+  "roots": [
+   "fav"
+  ],
+  "edges": 4
+ },
+ "DAGSinkSwap": {
+  "graph": {
+   "buy": [
+    "is_click"
+   ],
+   "cart": [
+    "is_click"
+   ],
+   "fav": [
+    "cart",
+    "buy"
+   ],
+   "is_click": []
+  },
+  "topological_order": [
+   "is_click",
+   "cart",
+   "buy",
+   "fav"
+  ],
+  "depth": {
+   "is_click": 0,
+   "cart": 1,
+   "fav": 2,
+   "buy": 1
+  },
+  "aux_supervision_stages": {
+   "is_click": [
+    "cart",
+    "buy",
+    "fav"
+   ],
+   "cart": [
+    "fav"
+   ],
+   "fav": [],
+   "buy": [
+    "fav"
+   ]
+  },
+  "n_aux_heads": 5,
+  "fusion_nodes(>=2 parents)": [
+   "fav"
+  ],
+  "roots": [
+   "is_click"
+  ],
+  "edges": 4
+ },
+ "DAGTrue": {
+  "graph": {
+   "buy": [
+    "cart",
+    "fav"
+   ],
+   "cart": [
+    "is_click"
+   ],
+   "fav": [
+    "is_click"
+   ],
+   "is_click": []
+  },
+  "topological_order": [
+   "is_click",
+   "cart",
+   "fav",
+   "buy"
+  ],
+  "depth": {
+   "is_click": 0,
+   "cart": 1,
+   "fav": 1,
+   "buy": 2
+  },
+  "aux_supervision_stages": {
+   "is_click": [
+    "cart",
+    "fav",
+    "buy"
+   ],
+   "cart": [
+    "buy"
+   ],
+   "fav": [
+    "buy"
+   ],
+   "buy": []
+  },
+  "n_aux_heads": 5,
+  "fusion_nodes(>=2 parents)": [
+   "buy"
+  ],
+  "roots": [
+   "is_click"
+  ],
+  "edges": 4
+ }
+}

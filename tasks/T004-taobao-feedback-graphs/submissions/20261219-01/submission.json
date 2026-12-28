@@ -1,0 +1,27 @@
+{
+  "id": "20261219-01",
+  "author": "T004 学生（GitHub 用户名待上传时填写）",
+  "submitted_at": "2026-12-19T18:49:51+00:00",
+  "stage": "plan",
+  "summary": "时点可知性核查发现历史 Taobao_Action 管线存在未来信息泄漏：history action 中的 cart/fav/buy 由曝光后 86400s 窗口回填，目标时刻尚未发生的事件进入 B 的历史特征与任务掩码（T003 数据 test block0 审计：购买窗口未关闭的同类历史正例出现时 buy 正例率 100%，基线 0.108%）。按导师批准的修复 B（保留事件时间、按目标时间因果屏蔽）重跑预处理并改造 dataloader（causal 模式），合成 A/B 干预与真实数据全 split 审计均通过。同时冻结并获批结构 × seed 计划：参考 DAGTrue，主候选 DAGCartRoot，次候选 DAGFavRoot/DAGSinkSwap/DAGChainTrue/DAGChainReverse/DAGChainShuffle，seeds 20262027–20262030。",
+  "report": "report.md",
+  "code_commit": "无 git 仓库：基线文件 + 补丁 evidence/t004_causal_visibility.patch，哈希见 evidence/SHA256SUMS",
+  "command": "python research/data/Taobao/preprocess_Taobao_seq_action.py --data_dir data/Taobao/Taobao --min_user_interactions 10 --min_feat_count 2 --train_ratio 0.8 --valid_ratio 0.1 --test_ratio 0.1 --n_user_parts 32 --train_blocks 32 --valid_blocks 8 --test_blocks 8 --behavior_label_window_seconds 86400 --retain_transition_timestamps",
+  "config": "repo:configs/research/config_rankmixer_structure_ablation_dag/model_config.yaml（仅替换 behavior_graph 并加 history_feedback_visibility: causal，见 evidence/build_run_config.py）",
+  "evidence": [
+    "evidence/t004_causal_visibility.patch",
+    "evidence/ab_intervention.json",
+    "evidence/audit_T003_data_full_test0.json",
+    "evidence/audit_T004_data_full_test0.json",
+    "evidence/audit_T004_data_causal_test0.json",
+    "evidence/audit_collator_causal_realdata.json",
+    "evidence/preprocess_compare_T003.json",
+    "evidence/SHA256SUMS",
+    "evidence/full_equiv_T003_test3.json",
+    "evidence/full_equiv_T004_test3.json"
+  ],
+  "blockers": [
+    "T003 的 4 个 seed 结果基于泄漏数据，只作诊断，不作为 T004 参考基线；T004 参考 DAGTrue 在 causal 数据上重跑"
+  ],
+  "next_step": "运行 7 结构 × 1 block 小试（核对图加载、四任务输出、checkpoint 重载），随后执行 7 × 4 seeds 正式矩阵，提交 experiment/analysis 记录（20261219-02）。"
+}

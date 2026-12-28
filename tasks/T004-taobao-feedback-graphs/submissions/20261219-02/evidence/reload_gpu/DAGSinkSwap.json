@@ -1,0 +1,34 @@
+{
+ "run": "trial_DAGSinkSwap_S20262027",
+ "checkpoint": "DAGSinkSwap_S20262027_causal.model",
+ "reloaded": {
+  "is_click_logloss": 0.19118764761867146,
+  "is_click_AUC": 0.5569888361442391,
+  "cart_logloss": 0.020820894638086927,
+  "cart_AUC": 0.6988495927862985,
+  "fav_logloss": 0.015276404912727554,
+  "fav_AUC": 0.6869429920817693,
+  "buy_logloss": 0.007116637115866103,
+  "buy_AUC": 0.703902894869003,
+  "logloss": 0.05860039607133801,
+  "AUC": 0.6616710789703275
+ },
+ "logged_test": {
+  "is_click": {
+   "logloss": 0.191188,
+   "AUC": 0.556989
+  },
+  "cart": {
+   "logloss": 0.020821,
+   "AUC": 0.69885
+  },
+  "fav": {
+   "logloss": 0.015276,
+   "AUC": 0.686943
+  },
+  "buy": {
+   "logloss": 0.007117,
+   "AUC": 0.703903
+  }
+ }
+}

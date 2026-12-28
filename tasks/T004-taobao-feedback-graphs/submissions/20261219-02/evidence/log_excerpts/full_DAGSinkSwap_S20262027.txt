@@ -1,0 +1,15 @@
+2026-12-19 18:42:58,442 P20741 INFO Total number of parameters: 33236036.
+2026-12-19 18:42:58,506 P20741 INFO Train samples: total/17822296, blocks/32
+2026-12-19 18:42:58,529 P20741 INFO Validation samples: total/2871767, blocks/8
+2026-12-19 18:42:58,530 P20741 INFO Start training: 2161 local batches/epoch
+2026-12-19 18:49:27,394 P20741 INFO Evaluation @epoch 1 - batch 2161: 
+2026-12-19 18:49:58,775 P20741 INFO [Task: cart][Metrics] AUC: 0.808459 - logloss: 0.021679
+2026-12-19 18:50:00,438 P20741 INFO [Task: fav][Metrics] AUC: 0.837741 - logloss: 0.015916
+2026-12-19 18:50:02,356 P20741 INFO [Task: buy][Metrics] AUC: 0.840098 - logloss: 0.009347
+2026-12-19 18:50:02,689 P20741 INFO Save best model: monitor(max)=0.783879
+2026-12-19 18:50:02,908 P20741 INFO Load best model: $REPO/runs_local/T004/runs/full_DAGSinkSwap_S20262027/out/Taobao_Action/DAGSinkSwap_S20262027_causal.model
+2026-12-19 18:50:03,579 P20741 INFO ******** Test evaluation ********
+2026-12-19 18:50:03,622 P20741 INFO Test samples: total/2907238, blocks/8
+2026-12-19 18:50:31,969 P20741 INFO [Task: cart][Metrics] logloss: 0.018935 - AUC: 0.797557
+2026-12-19 18:50:33,447 P20741 INFO [Task: fav][Metrics] logloss: 0.014223 - AUC: 0.829644
+2026-12-19 18:50:34,986 P20741 INFO [Task: buy][Metrics] logloss: 0.006595 - AUC: 0.823267

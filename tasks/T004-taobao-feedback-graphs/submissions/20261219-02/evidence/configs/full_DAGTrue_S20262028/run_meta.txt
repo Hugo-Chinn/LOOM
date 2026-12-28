@@ -1,0 +1,4 @@
+start=2026-12-19T18:51:05+00:00
+struct=DAGTrue seed=20262028 blocks_limit=0 gpu=1 limit=3600s
+cmd=CUDA_VISIBLE_DEVICES=1 python research/run_expid.py --config $REPO/runs_local/T004/runs/full_DAGTrue_S20262028/config --expid DAGTrue_S20262028_causal --gpu 0
+exit=0 end=2026-12-19T18:58:27+00:00
